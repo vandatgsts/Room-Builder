@@ -1,0 +1,2164 @@
+{
+  "project_name": "RoomBuilder",
+  "platform": "android_native",
+  "language": "kotlin/java",
+  "architecture": "MVVM + Clean Architecture / Modular features",
+  "dependency_injection": "Koin",
+  "modules": [
+    "app",
+    "core",
+    "feature"
+  ],
+  "entry_points": [
+    "com.vandatgsts.roombuilder.MainActivity",
+    "com.vandatgsts.roombuilder.RoomBuilderApplication"
+  ],
+  "method_channels": [],
+  "ads": [],
+  "billing": [],
+  "flows": [
+    {
+      "name": "Room Editing & Placement Flow",
+      "feature": "editor",
+      "steps": [
+        {
+          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt",
+          "symbol": "EditorScreen",
+          "action": "Displays the canvas, asset drawer, and side toolbars"
+        },
+        {
+          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomCanvas.kt",
+          "symbol": "RoomCanvas",
+          "action": "Renders items, bounding box, handles, and placement indicators"
+        },
+        {
+          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt",
+          "symbol": "EditorViewModel.onEvent",
+          "action": "Handles movement, scaling, rotation, copying, and deletion events"
+        }
+      ],
+      "related_symbols": [
+        "EditorViewModel.onEvent",
+        "RoomCanvas",
+        "EditorScreen"
+      ],
+      "related_features": [
+        "editor",
+        "database"
+      ]
+    },
+    {
+      "name": "App Initialization & Startup Flow",
+      "feature": "app",
+      "steps": [
+        {
+          "file": "app/src/main/java/com/vandatgsts/roombuilder/RoomBuilderApplication.kt",
+          "symbol": "RoomBuilderApplication.onCreate",
+          "action": "Initializes Koin Dependency Injection"
+        },
+        {
+          "file": "app/src/main/java/com/vandatgsts/roombuilder/MainActivity.kt",
+          "symbol": "MainActivity.onCreate",
+          "action": "Sets up Jetpack Compose content view and navigation routes"
+        }
+      ],
+      "related_symbols": [
+        "RoomBuilderApplication.onCreate",
+        "MainActivity.onCreate"
+      ],
+      "related_features": [
+        "app"
+      ]
+    }
+  ],
+  "features": [
+    "editor",
+    "home",
+    "collection",
+    "profile",
+    "store",
+    "database",
+    "asset",
+    "export"
+  ],
+  "files": [
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/MainActivity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder",
+      "layer": "app",
+      "purpose": "Provides implementation for MainActivity.",
+      "imports": [
+        "android.os.Bundle",
+        "androidx.activity.ComponentActivity",
+        "androidx.activity.compose.setContent",
+        "androidx.activity.enableEdgeToEdge",
+        "androidx.compose.foundation.background",
+        "androidx.compose.foundation.layout.Box",
+        "androidx.compose.foundation.layout.Column",
+        "androidx.compose.foundation.layout.Spacer",
+        "androidx.compose.foundation.layout.fillMaxSize",
+        "androidx.compose.foundation.layout.height",
+        "androidx.compose.foundation.layout.padding",
+        "androidx.compose.foundation.clickable",
+        "androidx.compose.material3.Button",
+        "androidx.compose.material3.ButtonDefaults",
+        "androidx.compose.foundation.interaction.MutableInteractionSource",
+        "androidx.compose.foundation.layout.Arrangement",
+        "androidx.compose.foundation.layout.Row",
+        "androidx.compose.foundation.layout.fillMaxWidth",
+        "androidx.compose.foundation.layout.size",
+        "androidx.compose.foundation.shape.RoundedCornerShape",
+        "androidx.compose.material3.Scaffold",
+        "androidx.compose.material3.Icon",
+        "androidx.compose.material3.Text",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.runtime.getValue",
+        "androidx.compose.runtime.remember",
+        "androidx.compose.ui.Alignment",
+        "androidx.compose.ui.Modifier",
+        "androidx.compose.ui.draw.shadow",
+        "androidx.compose.ui.graphics.Color",
+        "androidx.compose.ui.res.painterResource",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.dp",
+        "androidx.compose.ui.unit.sp",
+        "androidx.navigation.NavType",
+        "androidx.navigation.compose.NavHost",
+        "androidx.navigation.compose.composable",
+        "androidx.navigation.compose.currentBackStackEntryAsState",
+        "androidx.navigation.compose.rememberNavController",
+        "androidx.navigation.navArgument",
+        "com.vandatgsts.roombuilder.feature.collection.CollectionRoute",
+        "com.vandatgsts.roombuilder.feature.editor.EditorRoute",
+        "com.vandatgsts.roombuilder.feature.profile.ProfileRoute",
+        "com.vandatgsts.roombuilder.feature.store.StoreRoute",
+        "com.vandatgsts.roombuilder.ui.theme.RoomBuilderTheme",
+        "org.koin.androidx.compose.koinViewModel"
+      ],
+      "classes": [
+        "MainActivity",
+        "NavigationItem"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "NavigationItem.AppNavigation",
+        "NavigationItem.RoomBuilderApp",
+        "MainActivity",
+        "MainActivity.onCreate",
+        "NavigationItem"
+      ],
+      "related_features": [],
+      "related_files": [],
+      "keywords": [
+        "mainactivity"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/RoomBuilderApplication.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder",
+      "layer": "app",
+      "purpose": "Provides implementation for RoomBuilderApplication.",
+      "imports": [
+        "android.app.Application",
+        "com.vandatgsts.roombuilder.core.asset.assetModule",
+        "com.vandatgsts.roombuilder.core.database.databaseModule",
+        "com.vandatgsts.roombuilder.core.export.exportModule",
+        "com.vandatgsts.roombuilder.feature.collection.collectionModule",
+        "com.vandatgsts.roombuilder.feature.editor.editorModule",
+        "com.vandatgsts.roombuilder.feature.home.homeModule",
+        "com.vandatgsts.roombuilder.feature.profile.profileModule",
+        "com.vandatgsts.roombuilder.feature.store.storeModule",
+        "org.koin.android.ext.koin.androidContext",
+        "org.koin.android.ext.koin.androidLogger",
+        "org.koin.core.context.startKoin"
+      ],
+      "classes": [
+        "RoomBuilderApplication"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "RoomBuilderApplication",
+        "RoomBuilderApplication.onCreate"
+      ],
+      "related_features": [],
+      "related_files": [],
+      "keywords": [
+        "roombuilderapplication"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetCatalogLoader.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.asset",
+      "layer": "core/asset",
+      "purpose": "Provides implementation for AssetCatalogLoader.",
+      "imports": [
+        "android.content.Context",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.LayerType",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "org.json.JSONArray",
+        "java.io.IOException"
+      ],
+      "classes": [
+        "AssetCatalogLoader"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "AssetCatalogLoader",
+        "AssetCatalogLoader.loadDefaultDecorItems"
+      ],
+      "related_features": [
+        "asset"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetUrlResolver.kt"
+      ],
+      "keywords": [
+        "assetcatalogloader"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.asset",
+      "layer": "core/asset",
+      "purpose": "Dependency injection module defining bindings for Asset.",
+      "imports": [
+        "org.koin.android.ext.koin.androidContext",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "asset"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetUrlResolver.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetCatalogLoader.kt"
+      ],
+      "keywords": [
+        "assetmodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetUrlResolver.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.asset",
+      "layer": "core/asset",
+      "purpose": "Provides implementation for AssetUrlResolver.",
+      "imports": [
+        "android.content.Context",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory"
+      ],
+      "classes": [],
+      "objects": [
+        "AssetUrlResolver"
+      ],
+      "interfaces": [],
+      "main_symbols": [
+        "AssetUrlResolver.resolveAssetUrl",
+        "AssetUrlResolver"
+      ],
+      "related_features": [
+        "asset"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetCatalogLoader.kt"
+      ],
+      "keywords": [
+        "asseturlresolver"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/AppDatabase.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Room Database configuration and entry point.",
+      "imports": [
+        "androidx.room.Database",
+        "androidx.room.RoomDatabase",
+        "com.vandatgsts.roombuilder.core.database.entity.DecorItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.PlacedItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.RoomEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.ThemeEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.UserAssetEntity"
+      ],
+      "classes": [
+        "AppDatabase"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "AppDatabase",
+        "AppDatabase.roomDao"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "appdatabase",
+        "room",
+        "database",
+        "sqlite"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/DatabaseModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Dependency injection module defining bindings for Database.",
+      "imports": [
+        "androidx.room.Room",
+        "org.koin.android.ext.koin.androidContext",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "databasemodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/RoomDao.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Data Access Object (DAO) defining Room database queries.",
+      "imports": [
+        "androidx.room.Dao",
+        "androidx.room.Insert",
+        "androidx.room.OnConflictStrategy",
+        "androidx.room.Query",
+        "androidx.room.Transaction",
+        "androidx.room.Update",
+        "com.vandatgsts.roombuilder.core.database.entity.DecorItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.PlacedItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.RoomEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.ThemeEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.UserAssetEntity",
+        "kotlinx.coroutines.flow.Flow"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [
+        "RoomDao"
+      ],
+      "main_symbols": [
+        "RoomDao.deletePlacedItemsByRoomId",
+        "RoomDao.deleteUserAsset",
+        "RoomDao.insertThemes",
+        "RoomDao.updateRoom",
+        "RoomDao.observeRooms",
+        "RoomDao.insertPlacedItems",
+        "RoomDao.getPlacedItems",
+        "RoomDao.observeRoomById",
+        "RoomDao.insertRoom",
+        "RoomDao.getDecorItems",
+        "RoomDao.observeDecorItems",
+        "RoomDao.insertUserAsset",
+        "RoomDao.deleteRoom",
+        "RoomDao.observeUserAssets",
+        "RoomDao.observeThemes",
+        "RoomDao.getRoomById",
+        "RoomDao.observePlacedItems",
+        "RoomDao.updateRoomScene",
+        "RoomDao.deletePlacedItemById",
+        "RoomDao.getThemeById",
+        "RoomDao",
+        "RoomDao.getDecorItemById",
+        "RoomDao.insertDecorItems"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "roomdao",
+        "room",
+        "dao",
+        "queries"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepository.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Repository abstraction or implementation managing data operations.",
+      "imports": [
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "kotlinx.coroutines.flow.Flow"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [
+        "SceneRepository"
+      ],
+      "main_symbols": [
+        "SceneRepository.observeAllRooms",
+        "SceneRepository.observeDecorItems",
+        "SceneRepository.getDecorItems",
+        "SceneRepository.getDecorItemById",
+        "SceneRepository.saveDecorItems",
+        "SceneRepository",
+        "SceneRepository.observeScene",
+        "SceneRepository.saveScene",
+        "SceneRepository.getScene",
+        "SceneRepository.deleteRoom"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/export/SceneExporter.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepositoryImpl.kt"
+      ],
+      "keywords": [
+        "scenerepository",
+        "repository",
+        "data source"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepositoryImpl.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Repository abstraction or implementation managing data operations.",
+      "imports": [
+        "com.vandatgsts.roombuilder.core.asset.AssetCatalogLoader",
+        "com.vandatgsts.roombuilder.core.database.entity.DecorItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.PlacedItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.RoomEntity",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.LayerType",
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "kotlinx.coroutines.Dispatchers",
+        "kotlinx.coroutines.flow.Flow",
+        "kotlinx.coroutines.flow.combine",
+        "kotlinx.coroutines.flow.flowOn",
+        "kotlinx.coroutines.flow.map",
+        "kotlinx.coroutines.withContext"
+      ],
+      "classes": [
+        "SceneRepositoryImpl"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "SceneRepositoryImpl.saveDecorItems",
+        "SceneRepositoryImpl.DecorItem",
+        "SceneRepositoryImpl",
+        "SceneRepositoryImpl.observeAllRooms",
+        "SceneRepositoryImpl.observeDecorItems",
+        "SceneRepositoryImpl.DecorItemEntity",
+        "SceneRepositoryImpl.getDecorItems",
+        "SceneRepositoryImpl.observeScene",
+        "SceneRepositoryImpl.saveScene",
+        "SceneRepositoryImpl.PlacedItem",
+        "SceneRepositoryImpl.deleteRoom",
+        "SceneRepositoryImpl.getDecorItemById",
+        "SceneRepositoryImpl.getScene",
+        "SceneRepositoryImpl.PlacedItemEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepository.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/export/SceneExporter.kt"
+      ],
+      "keywords": [
+        "scenerepositoryimpl",
+        "repository",
+        "data source"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/UserDataManager.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Provides implementation for UserDataManager.",
+      "imports": [
+        "android.content.Context",
+        "androidx.core.content.edit"
+      ],
+      "classes": [
+        "UserDataManager"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "UserDataManager.getUnlockedItemIds",
+        "UserDataManager.canClaimDailyReward",
+        "UserDataManager.claimDailyReward",
+        "UserDataManager.spendCoins",
+        "UserDataManager.addCoins",
+        "UserDataManager.isItemUnlocked",
+        "UserDataManager.getCoins",
+        "UserDataManager.unlockItem",
+        "UserDataManager"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "userdatamanager"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/DecorItemEntity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database.entity",
+      "layer": "core/database",
+      "purpose": "Room database entity representing data model for DecorItem.",
+      "imports": [
+        "androidx.room.Entity",
+        "androidx.room.PrimaryKey"
+      ],
+      "classes": [
+        "DecorItemEntity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "DecorItemEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/model/DecorItem.kt"
+      ],
+      "keywords": [
+        "decoritementity",
+        "room",
+        "entity",
+        "database model"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/PlacedItemEntity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database.entity",
+      "layer": "core/database",
+      "purpose": "Room database entity representing data model for PlacedItem.",
+      "imports": [
+        "androidx.room.Entity",
+        "androidx.room.PrimaryKey"
+      ],
+      "classes": [
+        "PlacedItemEntity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "PlacedItemEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/model/PlacedItem.kt"
+      ],
+      "keywords": [
+        "placeditementity",
+        "room",
+        "entity",
+        "database model"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/RoomEntity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database.entity",
+      "layer": "core/database",
+      "purpose": "Room database entity representing data model for Room.",
+      "imports": [
+        "androidx.room.Entity",
+        "androidx.room.PrimaryKey"
+      ],
+      "classes": [
+        "RoomEntity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "RoomEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "roomentity",
+        "room",
+        "entity",
+        "database model"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/ThemeEntity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database.entity",
+      "layer": "core/database",
+      "purpose": "Room database entity representing data model for Theme.",
+      "imports": [
+        "androidx.room.Entity",
+        "androidx.room.PrimaryKey"
+      ],
+      "classes": [
+        "ThemeEntity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "ThemeEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/ui/theme/Theme.kt"
+      ],
+      "keywords": [
+        "themeentity",
+        "room",
+        "entity",
+        "database model"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/UserAssetEntity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database.entity",
+      "layer": "core/database",
+      "purpose": "Room database entity representing data model for UserAsset.",
+      "imports": [
+        "androidx.room.Entity",
+        "androidx.room.PrimaryKey"
+      ],
+      "classes": [
+        "UserAssetEntity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "UserAssetEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "userassetentity",
+        "room",
+        "entity",
+        "database model"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/export/ExportModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.export",
+      "layer": "core/export",
+      "purpose": "Dependency injection module defining bindings for Export.",
+      "imports": [
+        "org.koin.android.ext.koin.androidContext",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "export"
+      ],
+      "related_files": [],
+      "keywords": [
+        "exportmodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/export/SceneExporter.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.export",
+      "layer": "core/export",
+      "purpose": "Provides implementation for SceneExporter.",
+      "imports": [
+        "android.content.Context",
+        "android.graphics.Bitmap",
+        "android.graphics.BitmapFactory",
+        "android.graphics.Canvas",
+        "android.graphics.Paint",
+        "android.graphics.Rect",
+        "android.graphics.RectF",
+        "com.vandatgsts.roombuilder.core.asset.AssetUrlResolver",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "com.vandatgsts.roombuilder.core.model.RoomWorld",
+        "java.io.File",
+        "java.io.FileOutputStream"
+      ],
+      "classes": [
+        "SceneExporter"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "SceneExporter.exportToPng",
+        "SceneExporter"
+      ],
+      "related_features": [
+        "export"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepository.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepositoryImpl.kt"
+      ],
+      "keywords": [
+        "sceneexporter"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/DecorItem.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for DecorItem.",
+      "imports": [],
+      "classes": [
+        "DecorItem"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "DecorItem"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/DecorItemEntity.kt"
+      ],
+      "keywords": [
+        "decoritem"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/ItemCategory.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for ItemCategory.",
+      "imports": [],
+      "classes": [
+        "ItemCategory"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "ItemCategory"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [],
+      "keywords": [
+        "itemcategory"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/LayerType.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for LayerType.",
+      "imports": [],
+      "classes": [
+        "LayerType"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "LayerType"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [],
+      "keywords": [
+        "layertype"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/PlacedItem.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for PlacedItem.",
+      "imports": [],
+      "classes": [
+        "PlacedItem"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "PlacedItem"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/PlacedItemEntity.kt"
+      ],
+      "keywords": [
+        "placeditem"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/Rarity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for Rarity.",
+      "imports": [],
+      "classes": [
+        "Rarity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "Rarity"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [],
+      "keywords": [
+        "rarity"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/RoomScene.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for RoomScene.",
+      "imports": [],
+      "classes": [
+        "RoomScene"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "RoomScene"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [],
+      "keywords": [
+        "roomscene"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/RoomWorld.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for RoomWorld.",
+      "imports": [],
+      "classes": [],
+      "objects": [
+        "RoomWorld"
+      ],
+      "interfaces": [],
+      "main_symbols": [
+        "RoomWorld"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [],
+      "keywords": [
+        "roomworld"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.collection",
+      "layer": "feature/collection",
+      "purpose": "Dependency injection module defining bindings for Collection.",
+      "imports": [
+        "org.koin.androidx.viewmodel.dsl.viewModel",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "collection"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionScreen.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionViewModel.kt"
+      ],
+      "keywords": [
+        "collectionmodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionScreen.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.collection",
+      "layer": "feature/collection",
+      "purpose": "Compose UI screen implementation for the Collection feature.",
+      "imports": [
+        "android.widget.Toast",
+        "androidx.compose.foundation.background",
+        "androidx.compose.foundation.border",
+        "androidx.compose.foundation.clickable",
+        "androidx.compose.foundation.layout.Arrangement",
+        "androidx.compose.foundation.layout.Box",
+        "androidx.compose.foundation.layout.Column",
+        "androidx.compose.foundation.layout.PaddingValues",
+        "androidx.compose.foundation.layout.Row",
+        "androidx.compose.foundation.layout.Spacer",
+        "androidx.compose.foundation.layout.fillMaxSize",
+        "androidx.compose.foundation.layout.fillMaxWidth",
+        "androidx.compose.foundation.layout.height",
+        "androidx.compose.foundation.layout.padding",
+        "androidx.compose.foundation.layout.size",
+        "androidx.compose.foundation.layout.width",
+        "androidx.compose.foundation.lazy.LazyRow",
+        "androidx.compose.foundation.lazy.grid.GridCells",
+        "androidx.compose.foundation.lazy.grid.LazyVerticalGrid",
+        "androidx.compose.foundation.lazy.grid.items",
+        "androidx.compose.foundation.lazy.items",
+        "androidx.compose.foundation.rememberScrollState",
+        "androidx.compose.foundation.shape.CircleShape",
+        "androidx.compose.foundation.shape.RoundedCornerShape",
+        "androidx.compose.foundation.verticalScroll",
+        "androidx.compose.material3.CircularProgressIndicator",
+        "androidx.compose.material3.ExperimentalMaterial3Api",
+        "androidx.compose.material3.Icon",
+        "androidx.compose.material3.LinearProgressIndicator",
+        "androidx.compose.material3.OutlinedTextField",
+        "androidx.compose.material3.OutlinedTextFieldDefaults",
+        "androidx.compose.material3.Scaffold",
+        "androidx.compose.material3.Surface",
+        "androidx.compose.material3.Text",
+        "androidx.compose.material3.TopAppBar",
+        "androidx.compose.material3.TopAppBarDefaults",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.runtime.LaunchedEffect",
+        "androidx.compose.runtime.collectAsState",
+        "androidx.compose.runtime.getValue",
+        "androidx.compose.runtime.remember",
+        "androidx.compose.ui.Alignment",
+        "androidx.compose.ui.Modifier",
+        "androidx.compose.ui.draw.clip",
+        "androidx.compose.ui.draw.shadow",
+        "androidx.compose.ui.graphics.Brush",
+        "androidx.compose.ui.graphics.Color",
+        "androidx.compose.ui.layout.ContentScale",
+        "androidx.compose.ui.platform.LocalContext",
+        "androidx.compose.ui.res.painterResource",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.dp",
+        "androidx.compose.ui.unit.sp",
+        "coil.compose.SubcomposeAsyncImage",
+        "com.vandatgsts.roombuilder.R",
+        "com.vandatgsts.roombuilder.core.asset.AssetUrlResolver",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "org.koin.androidx.compose.koinViewModel"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "SetProgressCard",
+        "CollectionRoute",
+        "CollectionScreen",
+        "FilterChip",
+        "CollectorItemCard",
+        "getCategoryEmoji"
+      ],
+      "related_features": [
+        "collection"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionViewModel.kt"
+      ],
+      "keywords": [
+        "collectionscreen",
+        "compose",
+        "ui",
+        "screen",
+        "layout"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionViewModel.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.collection",
+      "layer": "feature/collection",
+      "purpose": "ViewModel managing UI state and events for the Collection screen.",
+      "imports": [
+        "androidx.lifecycle.ViewModel",
+        "androidx.lifecycle.viewModelScope",
+        "com.vandatgsts.roombuilder.core.database.SceneRepository",
+        "com.vandatgsts.roombuilder.core.database.UserDataManager",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "kotlinx.coroutines.flow.MutableSharedFlow",
+        "kotlinx.coroutines.flow.MutableStateFlow",
+        "kotlinx.coroutines.flow.SharedFlow",
+        "kotlinx.coroutines.flow.StateFlow",
+        "kotlinx.coroutines.flow.asSharedFlow",
+        "kotlinx.coroutines.flow.asStateFlow",
+        "kotlinx.coroutines.flow.collectLatest",
+        "kotlinx.coroutines.flow.update",
+        "kotlinx.coroutines.launch"
+      ],
+      "classes": [
+        "CollectionUiState",
+        "ShowToast",
+        "CollectionViewModel"
+      ],
+      "objects": [],
+      "interfaces": [
+        "CollectionEffect"
+      ],
+      "main_symbols": [
+        "CollectionViewModel.loadCollectionData",
+        "CollectionViewModel",
+        "CollectionViewModel.updateSearchQuery",
+        "CollectionViewModel.getGlobalProgress",
+        "CollectionUiState",
+        "CollectionEffect",
+        "ShowToast",
+        "CollectionViewModel.getCategoryProgress",
+        "CollectionViewModel.selectCategory"
+      ],
+      "related_features": [
+        "collection"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionScreen.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionModule.kt"
+      ],
+      "keywords": [
+        "collectionviewmodel",
+        "viewmodel",
+        "ui state",
+        "mvvm"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.editor",
+      "layer": "feature/editor",
+      "purpose": "Provides implementation for EditorCommand.",
+      "imports": [
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.RoomScene"
+      ],
+      "classes": [
+        "PlaceItemCommand",
+        "MoveItemCommand",
+        "TransformItemCommand",
+        "DeleteItemCommand"
+      ],
+      "objects": [],
+      "interfaces": [
+        "EditorCommand"
+      ],
+      "main_symbols": [
+        "TransformItemCommand",
+        "TransformItemCommand.undo",
+        "MoveItemCommand.apply",
+        "DeleteItemCommand",
+        "EditorCommand",
+        "EditorCommand.undo",
+        "TransformItemCommand.apply",
+        "MoveItemCommand",
+        "DeleteItemCommand.undo",
+        "PlaceItemCommand.apply",
+        "PlaceItemCommand",
+        "MoveItemCommand.undo",
+        "EditorCommand.apply",
+        "DeleteItemCommand.apply",
+        "PlaceItemCommand.undo"
+      ],
+      "related_features": [
+        "editor"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt"
+      ],
+      "keywords": [
+        "editorcommand"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.editor",
+      "layer": "feature/editor",
+      "purpose": "Dependency injection module defining bindings for Editor.",
+      "imports": [
+        "org.koin.androidx.viewmodel.dsl.viewModel",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "editor"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt"
+      ],
+      "keywords": [
+        "editormodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.editor",
+      "layer": "feature/editor",
+      "purpose": "Compose UI screen implementation for the Editor feature.",
+      "imports": [
+        "android.widget.Toast",
+        "androidx.compose.foundation.BorderStroke",
+        "androidx.compose.foundation.background",
+        "androidx.compose.foundation.border",
+        "androidx.compose.foundation.clickable",
+        "androidx.compose.foundation.interaction.MutableInteractionSource",
+        "androidx.compose.foundation.layout.Arrangement",
+        "androidx.compose.foundation.layout.Box",
+        "androidx.compose.foundation.layout.Column",
+        "androidx.compose.foundation.layout.PaddingValues",
+        "androidx.compose.foundation.layout.Row",
+        "androidx.compose.foundation.layout.Spacer",
+        "androidx.compose.foundation.layout.fillMaxSize",
+        "androidx.compose.foundation.layout.fillMaxWidth",
+        "androidx.compose.foundation.layout.height",
+        "androidx.compose.foundation.layout.offset",
+        "androidx.compose.foundation.layout.padding",
+        "androidx.compose.foundation.layout.size",
+        "androidx.compose.foundation.layout.width",
+        "androidx.compose.foundation.lazy.LazyRow",
+        "androidx.compose.foundation.lazy.items",
+        "androidx.compose.foundation.shape.CircleShape",
+        "androidx.compose.foundation.shape.RoundedCornerShape",
+        "androidx.compose.material3.Card",
+        "androidx.compose.material3.CardDefaults",
+        "androidx.compose.material3.CircularProgressIndicator",
+        "androidx.compose.material3.ExperimentalMaterial3Api",
+        "androidx.compose.material3.Icon",
+        "androidx.compose.material3.Scaffold",
+        "androidx.compose.material3.Slider",
+        "androidx.compose.material3.SliderDefaults",
+        "androidx.compose.material3.Surface",
+        "androidx.compose.material3.Text",
+        "androidx.compose.material3.TopAppBar",
+        "androidx.compose.material3.TopAppBarDefaults",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.runtime.LaunchedEffect",
+        "androidx.compose.runtime.collectAsState",
+        "androidx.compose.runtime.getValue",
+        "androidx.compose.runtime.mutableStateOf",
+        "androidx.compose.runtime.remember",
+        "androidx.compose.runtime.setValue",
+        "androidx.compose.ui.Alignment",
+        "androidx.compose.ui.Modifier",
+        "androidx.compose.ui.draw.clip",
+        "androidx.compose.ui.draw.shadow",
+        "androidx.compose.ui.graphics.Brush",
+        "androidx.compose.ui.graphics.Color",
+        "androidx.compose.ui.layout.ContentScale",
+        "androidx.compose.ui.platform.LocalContext",
+        "androidx.compose.ui.res.painterResource",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.dp",
+        "androidx.compose.ui.unit.sp",
+        "coil.compose.SubcomposeAsyncImage",
+        "com.vandatgsts.roombuilder.R",
+        "com.vandatgsts.roombuilder.core.asset.AssetUrlResolver",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "org.koin.androidx.compose.koinViewModel"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "JoystickController",
+        "AssetDrawerBottom",
+        "ToolbarToolButton",
+        "InspectorSlidePanel",
+        "AssetDrawerItemCard",
+        "EditorScreen",
+        "DimensionToggleButton",
+        "EditorRoute",
+        "FloatingActionIconButton",
+        "JoystickButton"
+      ],
+      "related_features": [
+        "editor"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt"
+      ],
+      "keywords": [
+        "editorscreen",
+        "compose",
+        "ui",
+        "screen",
+        "layout"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.editor",
+      "layer": "feature/editor",
+      "purpose": "Provides implementation for EditorState.",
+      "imports": [
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.RoomScene"
+      ],
+      "classes": [
+        "EditorTool",
+        "EditorUiState",
+        "SelectItem",
+        "PlaceItem",
+        "StartPlacingItem",
+        "MoveItem",
+        "MoveItemDelta",
+        "UpdateItemTransform",
+        "DeleteItem",
+        "DuplicateItem",
+        "ChangeTool",
+        "TogglePreviewMode",
+        "ShowToast",
+        "ShowExportSuccess"
+      ],
+      "objects": [
+        "ConfirmPlacingItem",
+        "CancelPlacingItem",
+        "SaveClicked",
+        "ExportClicked",
+        "UndoClicked",
+        "RedoClicked",
+        "NavigateBack"
+      ],
+      "interfaces": [
+        "EditorEvent",
+        "EditorEffect"
+      ],
+      "main_symbols": [
+        "StartPlacingItem",
+        "EditorEffect",
+        "PlaceItem",
+        "MoveItem",
+        "UpdateItemTransform",
+        "ExportClicked",
+        "ChangeTool",
+        "CancelPlacingItem",
+        "ShowExportSuccess",
+        "SaveClicked",
+        "RedoClicked",
+        "UndoClicked",
+        "EditorTool",
+        "TogglePreviewMode",
+        "MoveItemDelta",
+        "DuplicateItem",
+        "NavigateBack",
+        "DeleteItem",
+        "ShowToast",
+        "EditorEvent",
+        "EditorUiState",
+        "SelectItem",
+        "ConfirmPlacingItem"
+      ],
+      "related_features": [
+        "editor"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt"
+      ],
+      "keywords": [
+        "editorstate"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.editor",
+      "layer": "feature/editor",
+      "purpose": "ViewModel managing UI state and events for the Editor screen.",
+      "imports": [
+        "androidx.lifecycle.SavedStateHandle",
+        "androidx.lifecycle.ViewModel",
+        "androidx.lifecycle.viewModelScope",
+        "com.vandatgsts.roombuilder.core.database.SceneRepository",
+        "com.vandatgsts.roombuilder.core.export.SceneExporter",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.LayerType",
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "com.vandatgsts.roombuilder.core.model.RoomWorld",
+        "kotlinx.coroutines.FlowPreview",
+        "kotlinx.coroutines.flow.MutableSharedFlow",
+        "kotlinx.coroutines.flow.MutableStateFlow",
+        "kotlinx.coroutines.flow.SharedFlow",
+        "kotlinx.coroutines.flow.StateFlow",
+        "kotlinx.coroutines.flow.asSharedFlow",
+        "kotlinx.coroutines.flow.asStateFlow",
+        "kotlinx.coroutines.flow.collectLatest",
+        "kotlinx.coroutines.flow.debounce",
+        "kotlinx.coroutines.flow.update",
+        "kotlinx.coroutines.launch",
+        "java.util.Stack",
+        "java.util.UUID"
+      ],
+      "classes": [
+        "EditorViewModel"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "EditorViewModel.executeCommand",
+        "EditorViewModel.onEvent",
+        "EditorViewModel.updateSceneState",
+        "EditorViewModel"
+      ],
+      "related_features": [
+        "editor"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt"
+      ],
+      "keywords": [
+        "editorviewmodel",
+        "viewmodel",
+        "ui state",
+        "mvvm"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/InteractionMode.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.editor",
+      "layer": "feature/editor",
+      "purpose": "Provides implementation for InteractionMode.",
+      "imports": [],
+      "classes": [
+        "InteractionMode"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "InteractionMode"
+      ],
+      "related_features": [
+        "editor"
+      ],
+      "related_files": [],
+      "keywords": [
+        "interactionmode"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomCanvas.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.editor",
+      "layer": "feature/editor",
+      "purpose": "Provides implementation for RoomCanvas.",
+      "imports": [
+        "androidx.compose.foundation.background",
+        "androidx.compose.foundation.border",
+        "androidx.compose.foundation.clickable",
+        "androidx.compose.foundation.gestures.detectDragGestures",
+        "androidx.compose.foundation.gestures.detectTapGestures",
+        "androidx.compose.foundation.layout.Arrangement",
+        "androidx.compose.foundation.layout.Box",
+        "androidx.compose.foundation.layout.BoxScope",
+        "androidx.compose.foundation.layout.BoxWithConstraints",
+        "androidx.compose.foundation.layout.Column",
+        "androidx.compose.foundation.layout.Row",
+        "androidx.compose.foundation.layout.Spacer",
+        "androidx.compose.foundation.layout.fillMaxSize",
+        "androidx.compose.foundation.layout.fillMaxWidth",
+        "androidx.compose.foundation.layout.fillMaxHeight",
+        "androidx.compose.foundation.layout.height",
+        "androidx.compose.foundation.layout.offset",
+        "androidx.compose.foundation.layout.padding",
+        "androidx.compose.foundation.layout.size",
+        "androidx.compose.foundation.layout.width",
+        "androidx.compose.foundation.shape.CircleShape",
+        "androidx.compose.foundation.shape.RoundedCornerShape",
+        "androidx.compose.material3.CircularProgressIndicator",
+        "androidx.compose.material3.Text",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.runtime.remember",
+        "androidx.compose.ui.Alignment",
+        "androidx.compose.ui.Modifier",
+        "androidx.compose.ui.draw.clip",
+        "androidx.compose.ui.draw.shadow",
+        "androidx.compose.ui.graphics.Brush",
+        "androidx.compose.ui.graphics.Color",
+        "androidx.compose.ui.input.pointer.pointerInput",
+        "androidx.compose.ui.layout.ContentScale",
+        "androidx.compose.ui.platform.LocalContext",
+        "androidx.compose.ui.platform.LocalDensity",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.dp",
+        "androidx.compose.ui.unit.sp",
+        "coil.compose.SubcomposeAsyncImage",
+        "com.vandatgsts.roombuilder.core.asset.AssetUrlResolver",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "com.vandatgsts.roombuilder.core.model.RoomWorld"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "ItemRenderer",
+        "RoomCanvas",
+        "FloatingTransformMenu",
+        "BoxScope"
+      ],
+      "related_features": [
+        "editor"
+      ],
+      "related_files": [],
+      "keywords": [
+        "roomcanvas"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.home",
+      "layer": "feature/home",
+      "purpose": "Dependency injection module defining bindings for Home.",
+      "imports": [
+        "org.koin.androidx.viewmodel.dsl.viewModelOf",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "home"
+      ],
+      "related_files": [],
+      "keywords": [
+        "homemodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeScreen.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.home",
+      "layer": "feature/home",
+      "purpose": "Compose UI screen implementation for the Home feature.",
+      "imports": [
+        "android.widget.Toast",
+        "androidx.compose.foundation.background",
+        "androidx.compose.foundation.border",
+        "androidx.compose.foundation.clickable",
+        "androidx.compose.foundation.layout.Arrangement",
+        "androidx.compose.foundation.layout.Box",
+        "androidx.compose.foundation.layout.Column",
+        "androidx.compose.foundation.layout.PaddingValues",
+        "androidx.compose.foundation.layout.Row",
+        "androidx.compose.foundation.layout.Spacer",
+        "androidx.compose.foundation.layout.fillMaxSize",
+        "androidx.compose.foundation.layout.fillMaxWidth",
+        "androidx.compose.foundation.layout.height",
+        "androidx.compose.foundation.layout.offset",
+        "androidx.compose.foundation.layout.padding",
+        "androidx.compose.foundation.layout.size",
+        "androidx.compose.foundation.layout.width",
+        "androidx.compose.foundation.lazy.LazyRow",
+        "androidx.compose.foundation.lazy.items",
+        "androidx.compose.foundation.rememberScrollState",
+        "androidx.compose.foundation.shape.CircleShape",
+        "androidx.compose.foundation.shape.RoundedCornerShape",
+        "androidx.compose.foundation.verticalScroll",
+        "androidx.compose.material3.Button",
+        "androidx.compose.material3.ButtonDefaults",
+        "androidx.compose.material3.Card",
+        "androidx.compose.material3.CardDefaults",
+        "androidx.compose.material3.CircularProgressIndicator",
+        "androidx.compose.material3.ExperimentalMaterial3Api",
+        "androidx.compose.material3.Scaffold",
+        "androidx.compose.material3.Surface",
+        "androidx.compose.material3.Text",
+        "androidx.compose.material3.TopAppBar",
+        "androidx.compose.material3.TopAppBarDefaults",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.runtime.LaunchedEffect",
+        "androidx.compose.runtime.collectAsState",
+        "androidx.compose.runtime.getValue",
+        "androidx.compose.runtime.mutableStateOf",
+        "androidx.compose.runtime.remember",
+        "androidx.compose.runtime.setValue",
+        "androidx.compose.ui.Alignment",
+        "androidx.compose.ui.Modifier",
+        "androidx.compose.ui.draw.blur",
+        "androidx.compose.ui.draw.clip",
+        "androidx.compose.ui.draw.shadow",
+        "androidx.compose.ui.graphics.Brush",
+        "androidx.compose.ui.graphics.Color",
+        "androidx.compose.ui.platform.LocalContext",
+        "androidx.compose.ui.text.font.FontFamily",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.dp",
+        "androidx.compose.ui.unit.sp",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.LayerType",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "org.koin.androidx.compose.koinViewModel"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "RecentUnlockCard",
+        "FeaturedSpacesSection",
+        "HomeScreen",
+        "DailyRewardCard",
+        "StatusBadge",
+        "HeroWorkspaceCard",
+        "HomeRoute",
+        "FeaturedSpaceCard",
+        "RecentUnlocksSection"
+      ],
+      "related_features": [
+        "home"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeState.kt"
+      ],
+      "keywords": [
+        "homescreen",
+        "compose",
+        "ui",
+        "screen",
+        "layout"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeState.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.home",
+      "layer": "feature/home",
+      "purpose": "Provides implementation for HomeState.",
+      "imports": [
+        "com.vandatgsts.roombuilder.core.model.RoomScene"
+      ],
+      "classes": [
+        "HomeUiState",
+        "CreateRoom",
+        "DeleteRoom"
+      ],
+      "objects": [
+        "ClaimDailyReward",
+        "RefreshUserData"
+      ],
+      "interfaces": [
+        "HomeEvent"
+      ],
+      "main_symbols": [
+        "CreateRoom",
+        "HomeUiState",
+        "DeleteRoom",
+        "ClaimDailyReward",
+        "RefreshUserData",
+        "HomeEvent"
+      ],
+      "related_features": [
+        "home"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeScreen.kt"
+      ],
+      "keywords": [
+        "homestate"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeViewModel.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.home",
+      "layer": "feature/home",
+      "purpose": "ViewModel managing UI state and events for the Home screen.",
+      "imports": [
+        "androidx.lifecycle.ViewModel",
+        "androidx.lifecycle.viewModelScope",
+        "com.vandatgsts.roombuilder.core.database.SceneRepository",
+        "com.vandatgsts.roombuilder.core.database.UserDataManager",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "kotlinx.coroutines.flow.MutableStateFlow",
+        "kotlinx.coroutines.flow.StateFlow",
+        "kotlinx.coroutines.flow.asStateFlow",
+        "kotlinx.coroutines.flow.collectLatest",
+        "kotlinx.coroutines.flow.update",
+        "kotlinx.coroutines.launch",
+        "java.util.UUID"
+      ],
+      "classes": [
+        "HomeViewModel"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "HomeViewModel.onEvent",
+        "HomeViewModel"
+      ],
+      "related_features": [
+        "home"
+      ],
+      "related_files": [],
+      "keywords": [
+        "homeviewmodel",
+        "viewmodel",
+        "ui state",
+        "mvvm"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.profile",
+      "layer": "feature/profile",
+      "purpose": "Dependency injection module defining bindings for Profile.",
+      "imports": [
+        "org.koin.androidx.viewmodel.dsl.viewModel",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "profile"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileScreen.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileViewModel.kt"
+      ],
+      "keywords": [
+        "profilemodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileScreen.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.profile",
+      "layer": "feature/profile",
+      "purpose": "Compose UI screen implementation for the Profile feature.",
+      "imports": [
+        "androidx.compose.foundation.background",
+        "androidx.compose.foundation.layout.Arrangement",
+        "androidx.compose.foundation.layout.Box",
+        "androidx.compose.foundation.layout.Column",
+        "androidx.compose.foundation.layout.Row",
+        "androidx.compose.foundation.layout.Spacer",
+        "androidx.compose.foundation.layout.fillMaxSize",
+        "androidx.compose.foundation.layout.fillMaxWidth",
+        "androidx.compose.foundation.layout.height",
+        "androidx.compose.foundation.layout.padding",
+        "androidx.compose.foundation.layout.size",
+        "androidx.compose.foundation.layout.width",
+        "androidx.compose.foundation.shape.CircleShape",
+        "androidx.compose.foundation.shape.RoundedCornerShape",
+        "androidx.compose.material3.Card",
+        "androidx.compose.material3.CardDefaults",
+        "androidx.compose.material3.CircularProgressIndicator",
+        "androidx.compose.material3.ExperimentalMaterial3Api",
+        "androidx.compose.material3.LinearProgressIndicator",
+        "androidx.compose.material3.Scaffold",
+        "androidx.compose.material3.Surface",
+        "androidx.compose.material3.Text",
+        "androidx.compose.material3.TopAppBar",
+        "androidx.compose.material3.TopAppBarDefaults",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.runtime.LaunchedEffect",
+        "androidx.compose.runtime.collectAsState",
+        "androidx.compose.runtime.getValue",
+        "androidx.compose.ui.Alignment",
+        "androidx.compose.ui.Modifier",
+        "androidx.compose.ui.draw.clip",
+        "androidx.compose.ui.draw.shadow",
+        "androidx.compose.ui.graphics.Color",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.dp",
+        "androidx.compose.ui.unit.sp",
+        "org.koin.androidx.compose.koinViewModel"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "StatCard",
+        "ProfileScreen",
+        "ProfileRoute"
+      ],
+      "related_features": [
+        "profile"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileViewModel.kt"
+      ],
+      "keywords": [
+        "profilescreen",
+        "compose",
+        "ui",
+        "screen",
+        "layout"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileViewModel.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.profile",
+      "layer": "feature/profile",
+      "purpose": "ViewModel managing UI state and events for the Profile screen.",
+      "imports": [
+        "androidx.lifecycle.ViewModel",
+        "androidx.lifecycle.viewModelScope",
+        "com.vandatgsts.roombuilder.core.database.SceneRepository",
+        "com.vandatgsts.roombuilder.core.database.UserDataManager",
+        "kotlinx.coroutines.flow.MutableStateFlow",
+        "kotlinx.coroutines.flow.StateFlow",
+        "kotlinx.coroutines.flow.asStateFlow",
+        "kotlinx.coroutines.flow.collectLatest",
+        "kotlinx.coroutines.flow.update",
+        "kotlinx.coroutines.launch"
+      ],
+      "classes": [
+        "ProfileUiState",
+        "ProfileViewModel"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "ProfileViewModel.loadProfileData",
+        "ProfileViewModel",
+        "ProfileUiState"
+      ],
+      "related_features": [
+        "profile"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileScreen.kt"
+      ],
+      "keywords": [
+        "profileviewmodel",
+        "viewmodel",
+        "ui state",
+        "mvvm"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/store/StoreModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.store",
+      "layer": "feature/store",
+      "purpose": "Dependency injection module defining bindings for Store.",
+      "imports": [
+        "org.koin.androidx.viewmodel.dsl.viewModel",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "store"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/store/StoreScreen.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/store/StoreViewModel.kt"
+      ],
+      "keywords": [
+        "storemodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/store/StoreScreen.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.store",
+      "layer": "feature/store",
+      "purpose": "Compose UI screen implementation for the Store feature.",
+      "imports": [
+        "android.widget.Toast",
+        "androidx.compose.foundation.background",
+        "androidx.compose.foundation.border",
+        "androidx.compose.foundation.clickable",
+        "androidx.compose.foundation.layout.Arrangement",
+        "androidx.compose.foundation.layout.Box",
+        "androidx.compose.foundation.layout.Column",
+        "androidx.compose.foundation.layout.PaddingValues",
+        "androidx.compose.foundation.layout.Row",
+        "androidx.compose.foundation.layout.Spacer",
+        "androidx.compose.foundation.layout.fillMaxSize",
+        "androidx.compose.foundation.layout.fillMaxWidth",
+        "androidx.compose.foundation.layout.height",
+        "androidx.compose.foundation.layout.padding",
+        "androidx.compose.foundation.layout.size",
+        "androidx.compose.foundation.layout.width",
+        "androidx.compose.foundation.lazy.grid.GridCells",
+        "androidx.compose.foundation.lazy.grid.LazyVerticalGrid",
+        "androidx.compose.foundation.lazy.grid.items",
+        "androidx.compose.foundation.shape.CircleShape",
+        "androidx.compose.foundation.shape.RoundedCornerShape",
+        "androidx.compose.material3.Card",
+        "androidx.compose.material3.CardDefaults",
+        "androidx.compose.material3.CircularProgressIndicator",
+        "androidx.compose.material3.ExperimentalMaterial3Api",
+        "androidx.compose.material3.Scaffold",
+        "androidx.compose.material3.Surface",
+        "androidx.compose.material3.Text",
+        "androidx.compose.material3.TopAppBar",
+        "androidx.compose.material3.TopAppBarDefaults",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.runtime.LaunchedEffect",
+        "androidx.compose.runtime.collectAsState",
+        "androidx.compose.runtime.getValue",
+        "androidx.compose.ui.Alignment",
+        "androidx.compose.ui.Modifier",
+        "androidx.compose.ui.draw.clip",
+        "androidx.compose.ui.draw.shadow",
+        "androidx.compose.ui.graphics.Brush",
+        "androidx.compose.ui.graphics.Color",
+        "androidx.compose.ui.layout.ContentScale",
+        "androidx.compose.ui.platform.LocalContext",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.dp",
+        "androidx.compose.ui.unit.sp",
+        "coil.compose.SubcomposeAsyncImage",
+        "com.vandatgsts.roombuilder.core.asset.AssetUrlResolver",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "org.koin.androidx.compose.koinViewModel"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "StoreItemCard",
+        "StoreScreen",
+        "StoreRoute"
+      ],
+      "related_features": [
+        "store"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/store/StoreModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/store/StoreViewModel.kt"
+      ],
+      "keywords": [
+        "storescreen",
+        "compose",
+        "ui",
+        "screen",
+        "layout"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/store/StoreViewModel.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.store",
+      "layer": "feature/store",
+      "purpose": "ViewModel managing UI state and events for the Store screen.",
+      "imports": [
+        "androidx.lifecycle.ViewModel",
+        "androidx.lifecycle.viewModelScope",
+        "com.vandatgsts.roombuilder.core.database.SceneRepository",
+        "com.vandatgsts.roombuilder.core.database.UserDataManager",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "kotlinx.coroutines.flow.MutableSharedFlow",
+        "kotlinx.coroutines.flow.MutableStateFlow",
+        "kotlinx.coroutines.flow.SharedFlow",
+        "kotlinx.coroutines.flow.StateFlow",
+        "kotlinx.coroutines.flow.asSharedFlow",
+        "kotlinx.coroutines.flow.asStateFlow",
+        "kotlinx.coroutines.flow.collectLatest",
+        "kotlinx.coroutines.flow.update",
+        "kotlinx.coroutines.launch"
+      ],
+      "classes": [
+        "StoreUiState",
+        "ShowToast",
+        "StoreViewModel"
+      ],
+      "objects": [],
+      "interfaces": [
+        "StoreEffect"
+      ],
+      "main_symbols": [
+        "StoreEffect",
+        "StoreViewModel",
+        "StoreViewModel.getItemPrice",
+        "ShowToast",
+        "StoreViewModel.loadStoreData",
+        "StoreViewModel.buyItem",
+        "StoreUiState"
+      ],
+      "related_features": [
+        "store"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/store/StoreModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/store/StoreScreen.kt"
+      ],
+      "keywords": [
+        "storeviewmodel",
+        "viewmodel",
+        "ui state",
+        "mvvm"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/ui/theme/Color.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.ui.theme",
+      "layer": "ui/theme",
+      "purpose": "Provides implementation for Color.",
+      "imports": [
+        "androidx.compose.ui.graphics.Color"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "theme"
+      ],
+      "related_files": [],
+      "keywords": [
+        "color"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/ui/theme/Theme.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.ui.theme",
+      "layer": "ui/theme",
+      "purpose": "Provides implementation for Theme.",
+      "imports": [
+        "android.app.Activity",
+        "android.os.Build",
+        "androidx.compose.foundation.isSystemInDarkTheme",
+        "androidx.compose.material3.MaterialTheme",
+        "androidx.compose.material3.darkColorScheme",
+        "androidx.compose.material3.dynamicDarkColorScheme",
+        "androidx.compose.material3.dynamicLightColorScheme",
+        "androidx.compose.material3.lightColorScheme",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.ui.platform.LocalContext"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "RoomBuilderTheme"
+      ],
+      "related_features": [
+        "theme"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/ThemeEntity.kt"
+      ],
+      "keywords": [
+        "theme"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/ui/theme/Type.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.ui.theme",
+      "layer": "ui/theme",
+      "purpose": "Provides implementation for Type.",
+      "imports": [
+        "androidx.compose.material3.Typography",
+        "androidx.compose.ui.text.TextStyle",
+        "androidx.compose.ui.text.font.FontFamily",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.sp"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "theme"
+      ],
+      "related_files": [],
+      "keywords": [
+        "type"
+      ],
+      "risks": []
+    }
+  ],
+  "important_files": [
+    "app/src/main/java/com/vandatgsts/roombuilder/MainActivity.kt",
+    "app/src/main/java/com/vandatgsts/roombuilder/RoomBuilderApplication.kt",
+    "app/src/main/java/com/vandatgsts/roombuilder/core/database/AppDatabase.kt",
+    "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomCanvas.kt",
+    "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt",
+    "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt"
+  ],
+  "risks": [
+    "Concurrent database operations must execute on IO thread context.",
+    "Coil image loading might fail if remote server URLs are unreachable."
+  ],
+  "dead_code": [],
+  "duplicate_logic": []
+}

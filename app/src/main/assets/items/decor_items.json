@@ -1,0 +1,110 @@
+[
+  {
+    "id": "desk_gaming",
+    "name": "Bàn Gaming LED",
+    "category": "DESK",
+    "layer": "FURNITURE",
+    "rarity": "COMMON",
+    "imagePath": "items/desk_gaming.png",
+    "defaultWidth": 350.0,
+    "defaultHeight": 200.0,
+    "anchorX": 0.5,
+    "anchorY": 0.5
+  },
+  {
+    "id": "chair_ergo",
+    "name": "Ghế Công Thái Học",
+    "category": "CHAIR",
+    "layer": "FURNITURE",
+    "rarity": "RARE",
+    "imagePath": "items/chair_ergo.png",
+    "defaultWidth": 180.0,
+    "defaultHeight": 250.0,
+    "anchorX": 0.5,
+    "anchorY": 0.9
+  },
+  {
+    "id": "monitor_4k",
+    "name": "Màn Hình 4K Ultrawide",
+    "category": "MONITOR",
+    "layer": "DESK_ITEM",
+    "rarity": "EPIC",
+    "imagePath": "items/monitor_4k.png",
+    "defaultWidth": 220.0,
+    "defaultHeight": 150.0,
+    "anchorX": 0.5,
+    "anchorY": 0.9
+  },
+  {
+    "id": "pc_tower",
+    "name": "Thùng Máy RGB",
+    "category": "PC",
+    "layer": "DESK_ITEM",
+    "rarity": "COMMON",
+    "imagePath": "items/pc_tower.png",
+    "defaultWidth": 120.0,
+    "defaultHeight": 200.0,
+    "anchorX": 0.5,
+    "anchorY": 0.9
+  },
+  {
+    "id": "keyboard_mech",
+    "name": "Bàn Phím Cơ Custom",
+    "category": "KEYBOARD",
+    "layer": "DESK_ITEM",
+    "rarity": "COMMON",
+    "imagePath": "items/keyboard_mech.png",
+    "defaultWidth": 140.0,
+    "defaultHeight": 60.0,
+    "anchorX": 0.5,
+    "anchorY": 0.5
+  },
+  {
+    "id": "plant_monstera",
+    "name": "Chậu Cây Monstera",
+    "category": "PLANT",
+    "layer": "PET",
+    "rarity": "COMMON",
+    "imagePath": "items/plant_monstera.png",
+    "defaultWidth": 150.0,
+    "defaultHeight": 180.0,
+    "anchorX": 0.5,
+    "anchorY": 0.9
+  },
+  {
+    "id": "orange_cat",
+    "name": "Mèo Cam Ngủ Gật",
+    "category": "PET",
+    "layer": "PET",
+    "rarity": "LEGENDARY",
+    "imagePath": "items/orange_cat.png",
+    "defaultWidth": 100.0,
+    "defaultHeight": 80.0,
+    "anchorX": 0.5,
+    "anchorY": 0.5
+  },
+  {
+    "id": "lamp_pixel",
+    "name": "Đèn Bàn Pixel",
+    "category": "LAMP",
+    "layer": "DESK_ITEM",
+    "rarity": "RARE",
+    "imagePath": "items/lamp_pixel.png",
+    "defaultWidth": 80.0,
+    "defaultHeight": 120.0,
+    "anchorX": 0.5,
+    "anchorY": 0.9
+  },
+  {
+    "id": "poster_neon",
+    "name": "Tranh Neon Cyberpunk",
+    "category": "WALL_DECOR",
+    "layer": "WALL",
+    "rarity": "EPIC",
+    "imagePath": "items/poster_neon.png",
+    "defaultWidth": 150.0,
+    "defaultHeight": 220.0,
+    "anchorX": 0.5,
+    "anchorY": 0.5
+  }
+]
