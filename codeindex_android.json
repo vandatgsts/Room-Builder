@@ -1293,6 +1293,7 @@
         "InspectorSlidePanel",
         "AssetDrawerItemCard",
         "EditorScreen",
+        "RoomScene3D",
         "DimensionToggleButton",
         "EditorRoute",
         "FloatingActionIconButton",
@@ -1305,7 +1306,8 @@
         "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt",
         "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt",
         "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt"
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt"
       ],
       "keywords": [
         "editorscreen",

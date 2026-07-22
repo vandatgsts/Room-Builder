@@ -3561,7 +3561,7 @@
       "owner": "",
       "signature": "fun EditorScreen(",
       "start_line": 101,
-      "end_line": 399,
+      "end_line": 404,
       "is_suspend": false,
       "calls": [],
       "called_by": [],
@@ -5843,6 +5843,51 @@
       "risks": [],
       "tags": [
         "method"
+      ]
+    },
+    {
+      "name": "RoomScene3D",
+      "qualified_name": "RoomScene3D",
+      "type": "method",
+      "platform": "android",
+      "language": "kotlin",
+      "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt",
+      "owner": "",
+      "signature": "fun RoomScene3D(modifier: Modifier = Modifier)",
+      "start_line": 13,
+      "end_line": 15,
+      "is_suspend": false,
+      "calls": [
+        "Scene"
+      ],
+      "called_by": [
+        "EditorScreen"
+      ],
+      "reads_state": [],
+      "writes_state": [],
+      "ads_calls": [],
+      "billing_calls": [],
+      "firebase_calls": [],
+      "method_channel_handlers": [],
+      "callbacks": [],
+      "side_effects": [
+        "Creates the SceneView renderer lifecycle"
+      ],
+      "lifecycle": "Compose",
+      "related_symbols": [
+        "EditorScreen"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt"
+      ],
+      "thread_context": "Main",
+      "risks": [
+        "3D scene currently has no room model nodes"
+      ],
+      "tags": [
+        "compose",
+        "3d",
+        "editor"
       ]
     },
     {

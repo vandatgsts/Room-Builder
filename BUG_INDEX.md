@@ -76,3 +76,43 @@ Low. Restores Kotlin compilation through AGP's supported path; no runtime behavi
 
 Related Bugs:
 - BUG-0001
+
+---
+
+## BUG-0003 - Editor 3D integration breaks Kotlin compilation
+
+Status:
+FIXED
+
+Feature:
+Editor 3D viewport
+
+Affected Files:
+- gradle/libs.versions.toml
+- app/build.gradle.kts
+- app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt
+
+Symptoms:
+- `:app:assembleDebug` failed after adding SceneView 4.25.0.
+- The library Kotlin metadata was `2.4.0`, while the project compiler supports up to `2.3.0`.
+
+Root Cause:
+The selected SceneView version transitively resolved Kotlin 2.4.10, which is incompatible with the project's Kotlin 2.2 compiler. Its newer composable API also differs from the compatible library release.
+
+Fix:
+Use SceneView 2.3.0, which is compatible with Kotlin 2.2, and render the viewport through its `Scene` composable.
+
+Fixed Files:
+- gradle/libs.versions.toml
+- app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt
+
+Verification:
+- Run `./gradlew :app:assembleDebug`.
+- Passed on 2026-07-22: `BUILD SUCCESSFUL` (38 tasks actionable).
+
+Regression Risk:
+Low. The change is isolated to the editor's optional 3D renderer dependency and keeps the existing Kotlin toolchain unchanged.
+
+Related Bugs:
+- BUG-0001
+- BUG-0002
