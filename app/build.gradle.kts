@@ -35,6 +35,7 @@ android {
 }
 
 dependencies {
+    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
@@ -58,6 +59,7 @@ dependencies {
     // Koin (DI)
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
+    implementation(libs.sceneview)
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

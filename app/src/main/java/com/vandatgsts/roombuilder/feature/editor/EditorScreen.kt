@@ -114,6 +114,7 @@ fun EditorScreen(
                 TopAppBar(
                     title = {
                         Row(
+                            modifier = Modifier.width(108.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
@@ -136,37 +137,9 @@ fun EditorScreen(
                             }
                         }
                     },
-                    navigationIcon = {
-                        Text(
-                            text = "← Back",
-                            color = Color.LightGray,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier
-                                .padding(start = 16.dp, end = 8.dp)
-                                .clickable { onBackClicked() }
-                        )
-                    },
+                    navigationIcon = {},
                     actions = {
                         // Nút PREVIEW toggle
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(9999.dp))
-                                .background(Color(0xFF282A30))
-                                .clickable { onEvent(EditorEvent.TogglePreviewMode(true)) }
-                                .padding(horizontal = 12.dp, vertical = 6.dp)
-                        ) {
-                            Text(
-                                text = "PREVIEW",
-                                color = Color.White,
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 1.sp
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.width(10.dp))
-
                         // Credits indicator
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -232,19 +205,23 @@ fun EditorScreen(
 
                     // 1. Room Canvas (Chứa sơ đồ phòng, items, Bounding Box...)
                     state.scene?.let { scene ->
-                        RoomCanvas(
-                            scene = scene,
-                            catalogItems = state.catalogItems,
-                            selectedItemId = state.selectedItemId,
-                            interactionMode = state.interactionMode,
-                            placingDecorItemId = state.placingDecorItemId,
-                            placingX = state.placingX,
-                            placingY = state.placingY,
-                            activeTool = state.activeTool,
-                            isPreviewMode = state.isPreviewMode,
-                            onEvent = onEvent,
-                            modifier = Modifier.fillMaxSize()
-                        )
+                        if (currentDimension3D) {
+                            RoomScene3D(modifier = Modifier.fillMaxSize())
+                        } else {
+                            RoomCanvas(
+                                scene = scene,
+                                catalogItems = state.catalogItems,
+                                selectedItemId = state.selectedItemId,
+                                interactionMode = state.interactionMode,
+                                placingDecorItemId = state.placingDecorItemId,
+                                placingX = state.placingX,
+                                placingY = state.placingY,
+                                activeTool = state.activeTool,
+                                isPreviewMode = state.isPreviewMode,
+                                onEvent = onEvent,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
                     }
 
                     // Nếu ở chế độ PREVIEW mode, hiển thị một nút exit lơ lửng ở góc trên để quay lại chỉnh sửa
@@ -282,7 +259,7 @@ fun EditorScreen(
                         Column(
                             modifier = Modifier
                                 .align(Alignment.CenterStart)
-                                .padding(start = 16.dp)
+                                .padding(start = 16.dp, bottom = 272.dp)
                                 .shadow(8.dp, RoundedCornerShape(16.dp))
                                 .clip(RoundedCornerShape(16.dp))
                                 .background(Color(0xCC1A1D29))
@@ -377,7 +354,7 @@ fun EditorScreen(
                         Row(
                             modifier = Modifier
                                 .align(Alignment.BottomEnd)
-                                .padding(end = 16.dp, bottom = 240.dp) // Tránh drawer bên dưới
+                                .padding(end = 16.dp, bottom = 296.dp) // Tránh drawer bên dưới
                                 .shadow(8.dp, RoundedCornerShape(9999.dp))
                                 .clip(RoundedCornerShape(9999.dp))
                                 .background(Color(0xCC1A1D29))
@@ -403,7 +380,7 @@ fun EditorScreen(
                                 onCancel = { onEvent(EditorEvent.CancelPlacingItem) },
                                 modifier = Modifier
                                     .align(Alignment.BottomCenter)
-                                    .padding(bottom = 236.dp) // Nằm ngay trên drawer
+                                    .padding(bottom = 302.dp) // Nằm ngay trên drawer
                             )
                         }
 
@@ -691,7 +668,7 @@ fun AssetDrawerBottom(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .height(210.dp)
+            .height(276.dp)
             .shadow(24.dp, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)),
         colors = CardDefaults.cardColors(containerColor = Color(0xF2191B22)),
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),

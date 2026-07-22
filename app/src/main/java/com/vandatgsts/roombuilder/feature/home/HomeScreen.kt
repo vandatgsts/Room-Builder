@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -55,6 +56,7 @@ import com.vandatgsts.roombuilder.core.model.ItemCategory
 import com.vandatgsts.roombuilder.core.model.LayerType
 import com.vandatgsts.roombuilder.core.model.Rarity
 import com.vandatgsts.roombuilder.core.model.RoomScene
+import coil.compose.AsyncImage
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -103,9 +105,11 @@ fun HomeScreen(
                                 .background(Color(0xFF35343E)),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = "🦊",
-                                fontSize = 16.sp
+                            AsyncImage(
+                                model = "file:///android_asset/home/user_avatar.png",
+                                contentDescription = "User avatar",
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize()
                             )
                         }
                         Text(
@@ -240,6 +244,12 @@ fun HeroWorkspaceCard(
                         )
                     )
             ) {
+                AsyncImage(
+                    model = "file:///android_asset/home/current_workspace.png",
+                    contentDescription = "Current workspace preview",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
 
                 Box(
                     modifier = Modifier
@@ -493,7 +503,16 @@ fun RecentUnlockCard(
                     ItemCategory.KEYBOARD -> "⌨️"
                     else -> "🪵"
                 }
-                Text(text = emoji, fontSize = 32.sp)
+                AsyncImage(
+                    model = when (item.id) {
+                        "lamp_recent" -> "file:///android_asset/home/smart_lamp.png"
+                        "chair_recent" -> "file:///android_asset/home/ergo_chair.png"
+                        else -> "file:///android_asset/home/mechanical_keyboard.png"
+                    },
+                    contentDescription = item.name,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize().padding(8.dp)
+                )
 
                 // Dot indicator for new item
                 if (item.id == "chair_recent") {
@@ -550,6 +569,7 @@ fun FeaturedSpacesSection(
             FeaturedSpaceCard(
                 title = "Neon District",
                 itemsCount = 24,
+                imagePath = "file:///android_asset/home/featured_neon.png",
                 gradientColors = listOf(Color(0xFF6A0dad), Color(0xFF1A1D29)),
                 onClick = { onSpaceClick("Neon District") }
             )
@@ -557,6 +577,7 @@ fun FeaturedSpacesSection(
             FeaturedSpaceCard(
                 title = "Zen Minimal",
                 itemsCount = 18,
+                imagePath = "file:///android_asset/home/featured_zen.png",
                 gradientColors = listOf(Color(0xFF2D5A27), Color(0xFF1A1D29)),
                 onClick = { onSpaceClick("Zen Minimal") }
             )
@@ -568,6 +589,7 @@ fun FeaturedSpacesSection(
 fun FeaturedSpaceCard(
     title: String,
     itemsCount: Int,
+    imagePath: String,
     gradientColors: List<Color>,
     onClick: () -> Unit
 ) {
@@ -586,12 +608,27 @@ fun FeaturedSpaceCard(
             modifier = Modifier
                 .fillMaxSize()
                 .background(Brush.verticalGradient(gradientColors))
-                .padding(16.dp)
         ) {
+            AsyncImage(
+                model = imagePath,
+                contentDescription = title,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(Color.Transparent, Color(0xE61A1D29))
+                        )
+                    )
+            )
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .align(Alignment.BottomCenter),
+                    .align(Alignment.BottomCenter)
+                    .padding(16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {

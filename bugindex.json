@@ -1,0 +1,70 @@
+{
+  "bugs": [
+    {
+      "id": "BUG-0001",
+      "title": "Debug build fails with preview AGP and unresolved Compose dependencies",
+      "status": "FIXED",
+      "feature": "Build configuration",
+      "affected_files": [
+        "gradle/libs.versions.toml",
+        "gradle.properties",
+        "app/build.gradle.kts"
+      ],
+      "symptoms": [
+        "AGP was pinned to 9.3.0-alpha11.",
+        "Material 3 dependencies resolved with an empty version during :app:assembleDebug."
+      ],
+      "logs": [
+        "Could not find androidx.compose.material3:material3:.",
+        "Could not find androidx.compose.material3:material3-adaptive-navigation-suite:."
+      ],
+      "root_cause": "A preview AGP release was configured, and the Compose BOM was scoped only to androidTest.",
+      "fix": "Use AGP 9.3.0, disable AGP built-in Kotlin to keep the existing Kotlin Gradle Plugin/KSP integration, and add the Compose BOM to implementation.",
+      "fixed_files": [
+        "gradle/libs.versions.toml",
+        "gradle.properties",
+        "app/build.gradle.kts"
+      ],
+      "verification_steps": [
+        "Run ./gradlew :app:assembleDebug.",
+        "Passed on 2026-07-15: BUILD SUCCESSFUL (36 tasks executed)."
+      ],
+      "regression_risk": "Low; limited to Gradle tooling and Compose dependency alignment.",
+      "related_bugs": []
+    },
+    {
+      "id": "BUG-0002",
+      "title": "Application class missing from debug APK",
+      "status": "FIXED",
+      "feature": "Build configuration",
+      "affected_files": [
+        "build.gradle.kts",
+        "gradle/libs.versions.toml",
+        "app/build.gradle.kts"
+      ],
+      "symptoms": [
+        "App crashes at launch with ClassNotFoundException for com.vandatgsts.roombuilder.RoomBuilderApplication."
+      ],
+      "logs": [
+        "Unable to instantiate application com.vandatgsts.roombuilder.RoomBuilderApplication"
+      ],
+      "root_cause": "The previous workaround disabled AGP built-in Kotlin, so Kotlin sources were excluded without the legacy Kotlin Android plugin. That plugin is incompatible with AGP 9's new DSL.",
+      "fix": "Restore AGP built-in Kotlin and upgrade KSP to 2.3.7, which supports AGP 9 built-in Kotlin.",
+      "fixed_files": [
+        "build.gradle.kts",
+        "gradle/libs.versions.toml",
+        "app/build.gradle.kts",
+        "gradle.properties"
+      ],
+      "verification_steps": [
+        "Run ./gradlew :app:assembleDebug and confirm Kotlin compilation executes.",
+        "Verify the generated APK contains RoomBuilderApplication.",
+        "Passed on 2026-07-15: kspDebugKotlin, compileDebugKotlin, and assembleDebug all completed successfully."
+      ],
+      "regression_risk": "Low; restores Kotlin compilation through AGP's supported path without changing app code or manifest.",
+      "related_bugs": [
+        "BUG-0001"
+      ]
+    }
+  ]
+}
