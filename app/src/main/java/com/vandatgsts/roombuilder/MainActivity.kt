@@ -40,10 +40,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.vandatgsts.roombuilder.feature.collection.CollectionRoute
-import com.vandatgsts.roombuilder.feature.editor.EditorRoute
-import com.vandatgsts.roombuilder.feature.profile.ProfileRoute
-import com.vandatgsts.roombuilder.feature.store.StoreRoute
+import com.vandatgsts.roombuilder.feature.collection.ui.CollectionRoute
+import com.vandatgsts.roombuilder.feature.editor.ui.EditorRoute
+import com.vandatgsts.roombuilder.feature.editor.viewmodel.EditorViewModel
+import com.vandatgsts.roombuilder.feature.home.ui.HomeRoute
+import com.vandatgsts.roombuilder.feature.profile.ui.ProfileRoute
+import com.vandatgsts.roombuilder.feature.store.ui.StoreRoute
 import com.vandatgsts.roombuilder.ui.theme.RoomBuilderTheme
 import org.koin.androidx.compose.koinViewModel
 
@@ -188,7 +190,7 @@ fun AppNavigation(
         modifier = modifier
     ) {
         composable("home") {
-            com.vandatgsts.roombuilder.feature.home.HomeRoute(
+            HomeRoute(
                 onOpenEditor = { roomId ->
                     navController.navigate("editor/$roomId")
                 }
@@ -205,7 +207,7 @@ fun AppNavigation(
             route = "editor/{roomId}",
             arguments = listOf(navArgument("roomId") { type = NavType.StringType })
         ) {
-            val viewModel: com.vandatgsts.roombuilder.feature.editor.EditorViewModel = koinViewModel()
+            val viewModel: EditorViewModel = koinViewModel()
             EditorRoute(
                 viewModel = viewModel,
                 onNavigateBack = {

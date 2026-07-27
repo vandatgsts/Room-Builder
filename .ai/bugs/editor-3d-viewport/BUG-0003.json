@@ -1,0 +1,20 @@
+{
+  "id": "BUG-0003",
+  "title": "Editor 3D integration breaks Kotlin compilation",
+  "status": "FIXED",
+  "feature": "editor-3d-viewport",
+  "severity": "high",
+  "affected_files": ["gradle/libs.versions.toml", "app/build.gradle.kts", "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt"],
+  "affected_symbols": ["RoomScene3D"],
+  "symptoms": [":app:assembleDebug failed after SceneView 4.25.0 was added.", "SceneView and kotlin-stdlib metadata were 2.4.0 but the project compiler supports up to 2.3.0."],
+  "logs": ["Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.2.0."],
+  "reproduction_steps": ["Add SceneView 4.25.0 to a Kotlin 2.2 project and run :app:assembleDebug."],
+  "root_cause": "SceneView 4.25.0 transitively resolved Kotlin 2.4.10, which is incompatible with the project's Kotlin 2.2 compiler. Its newer composable API also differs from the compatible library release.",
+  "fix": "Use SceneView 2.3.0 and its Scene composable, leaving the project Kotlin toolchain unchanged.",
+  "fixed_files": ["gradle/libs.versions.toml", "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt"],
+  "verification_steps": ["Run ./gradlew :app:assembleDebug.", "Passed on 2026-07-22: BUILD SUCCESSFUL (38 actionable tasks)."],
+  "verification_result": "passed",
+  "regression_risk": "Low; the change is isolated to the optional editor 3D renderer dependency.",
+  "related_bugs": ["BUG-0001", "BUG-0002"],
+  "notes": []
+}

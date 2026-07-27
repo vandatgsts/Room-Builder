@@ -1,0 +1,20 @@
+{
+  "id": "BUG-0001",
+  "title": "Debug build fails with preview AGP and unresolved Compose dependencies",
+  "status": "FIXED",
+  "feature": "build-configuration",
+  "severity": "high",
+  "affected_files": ["gradle/libs.versions.toml", "gradle.properties", "app/build.gradle.kts"],
+  "affected_symbols": [],
+  "symptoms": ["AGP was pinned to 9.3.0-alpha11.", "Material 3 dependencies resolved with an empty version during :app:assembleDebug."],
+  "logs": ["Could not find androidx.compose.material3:material3:.", "Could not find androidx.compose.material3:material3-adaptive-navigation-suite:."],
+  "reproduction_steps": ["Run :app:assembleDebug with preview AGP and the Compose BOM scoped only to androidTest."],
+  "root_cause": "A preview AGP release was configured, and the Compose BOM was scoped only to androidTest.",
+  "fix": "Use AGP 9.3.0, disable AGP built-in Kotlin to keep the existing Kotlin Gradle Plugin/KSP integration, and add the Compose BOM to implementation.",
+  "fixed_files": ["gradle/libs.versions.toml", "gradle.properties", "app/build.gradle.kts"],
+  "verification_steps": ["Run ./gradlew :app:assembleDebug.", "Passed on 2026-07-15: BUILD SUCCESSFUL (36 tasks executed)."],
+  "verification_result": "passed",
+  "regression_risk": "Low; limited to Gradle tooling and Compose dependency alignment.",
+  "related_bugs": [],
+  "notes": []
+}

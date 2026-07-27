@@ -1,0 +1,32 @@
+{
+  "schema": "bug-index-manifest-v2",
+  "bugs": [
+    {
+      "id": "BUG-0001",
+      "title": "Debug build fails with preview AGP and unresolved Compose dependencies",
+      "status": "FIXED",
+      "feature": "build-configuration",
+      "severity": "high",
+      "affected_symbols": [],
+      "shard": ".ai/bugs/build-configuration/BUG-0001.json"
+    },
+    {
+      "id": "BUG-0002",
+      "title": "Application class missing from debug APK",
+      "status": "FIXED",
+      "feature": "build-configuration",
+      "severity": "critical",
+      "affected_symbols": ["RoomBuilderApplication"],
+      "shard": ".ai/bugs/build-configuration/BUG-0002.json"
+    },
+    {
+      "id": "BUG-0003",
+      "title": "Editor 3D integration breaks Kotlin compilation",
+      "status": "FIXED",
+      "feature": "editor-3d-viewport",
+      "severity": "high",
+      "affected_symbols": ["RoomScene3D"],
+      "shard": ".ai/bugs/editor-3d-viewport/BUG-0003.json"
+    }
+  ]
+}

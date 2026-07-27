@@ -1,0 +1,20 @@
+{
+  "id": "BUG-0002",
+  "title": "Application class missing from debug APK",
+  "status": "FIXED",
+  "feature": "build-configuration",
+  "severity": "critical",
+  "affected_files": ["build.gradle.kts", "gradle/libs.versions.toml", "app/build.gradle.kts"],
+  "affected_symbols": ["RoomBuilderApplication"],
+  "symptoms": ["App crashes at launch with ClassNotFoundException for com.vandatgsts.roombuilder.RoomBuilderApplication."],
+  "logs": ["Unable to instantiate application com.vandatgsts.roombuilder.RoomBuilderApplication"],
+  "reproduction_steps": ["Build with AGP built-in Kotlin disabled and launch the debug APK."],
+  "root_cause": "The previous workaround disabled AGP built-in Kotlin, so Kotlin sources were excluded without the legacy Kotlin Android plugin. That plugin is incompatible with AGP 9's new DSL.",
+  "fix": "Restore AGP built-in Kotlin and upgrade KSP to 2.3.7, which supports AGP 9 built-in Kotlin.",
+  "fixed_files": ["build.gradle.kts", "gradle/libs.versions.toml", "app/build.gradle.kts", "gradle.properties"],
+  "verification_steps": ["Run ./gradlew :app:assembleDebug and confirm Kotlin compilation executes.", "Verify the generated APK contains RoomBuilderApplication.", "Passed on 2026-07-15: kspDebugKotlin, compileDebugKotlin, and assembleDebug all completed successfully."],
+  "verification_result": "passed",
+  "regression_risk": "Low; restores Kotlin compilation through AGP's supported path without changing app code or manifest.",
+  "related_bugs": ["BUG-0001"],
+  "notes": []
+}
