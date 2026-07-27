@@ -1,0 +1,76 @@
+{
+  "schema": "android-architecture-shard-v2",
+  "id": "core-export",
+  "files": [
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/export/ExportModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.export",
+      "layer": "core/export",
+      "purpose": "Dependency injection module defining bindings for Export.",
+      "imports": [
+        "org.koin.android.ext.koin.androidContext",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "export"
+      ],
+      "related_files": [],
+      "keywords": [
+        "exportmodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/export/SceneExporter.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.export",
+      "layer": "core/export",
+      "purpose": "Provides implementation for SceneExporter.",
+      "imports": [
+        "android.content.Context",
+        "android.graphics.Bitmap",
+        "android.graphics.BitmapFactory",
+        "android.graphics.Canvas",
+        "android.graphics.Paint",
+        "android.graphics.Rect",
+        "android.graphics.RectF",
+        "com.vandatgsts.roombuilder.core.asset.AssetUrlResolver",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "com.vandatgsts.roombuilder.core.model.RoomWorld",
+        "java.io.File",
+        "java.io.FileOutputStream"
+      ],
+      "classes": [
+        "SceneExporter"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "SceneExporter.exportToPng",
+        "SceneExporter"
+      ],
+      "related_features": [
+        "export"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepository.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepositoryImpl.kt"
+      ],
+      "keywords": [
+        "sceneexporter"
+      ],
+      "risks": []
+    }
+  ]
+}

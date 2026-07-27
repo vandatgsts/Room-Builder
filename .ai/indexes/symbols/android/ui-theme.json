@@ -1,0 +1,40 @@
+{
+  "schema": "android-symbol-shard-v2",
+  "id": "ui-theme",
+  "project_name": "RoomBuilder",
+  "platform": "android_native",
+  "language": "kotlin/java",
+  "symbols": [
+    {
+      "name": "RoomBuilderTheme",
+      "qualified_name": "RoomBuilderTheme",
+      "type": "method",
+      "platform": "android",
+      "language": "kotlin",
+      "file": "app/src/main/java/com/vandatgsts/roombuilder/ui/theme/Theme.kt",
+      "owner": "",
+      "signature": "fun RoomBuilderTheme(",
+      "start_line": 37,
+      "end_line": 58,
+      "is_suspend": false,
+      "calls": [],
+      "called_by": [],
+      "reads_state": [],
+      "writes_state": [],
+      "ads_calls": [],
+      "billing_calls": [],
+      "firebase_calls": [],
+      "method_channel_handlers": [],
+      "callbacks": [],
+      "side_effects": [],
+      "lifecycle": "",
+      "related_symbols": [],
+      "related_files": [],
+      "thread_context": "",
+      "risks": [],
+      "tags": [
+        "method"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "schema": "android-architecture-shard-v2",
+  "id": "data",
+  "files": [
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/AppDatabase.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Room Database configuration and entry point.",
+      "imports": [
+        "androidx.room.Database",
+        "androidx.room.RoomDatabase",
+        "com.vandatgsts.roombuilder.core.database.entity.DecorItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.PlacedItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.RoomEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.ThemeEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.UserAssetEntity"
+      ],
+      "classes": [
+        "AppDatabase"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "AppDatabase",
+        "AppDatabase.roomDao"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "appdatabase",
+        "room",
+        "database",
+        "sqlite"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/DatabaseModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Dependency injection module defining bindings for Database.",
+      "imports": [
+        "androidx.room.Room",
+        "org.koin.android.ext.koin.androidContext",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "databasemodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/RoomDao.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Data Access Object (DAO) defining Room database queries.",
+      "imports": [
+        "androidx.room.Dao",
+        "androidx.room.Insert",
+        "androidx.room.OnConflictStrategy",
+        "androidx.room.Query",
+        "androidx.room.Transaction",
+        "androidx.room.Update",
+        "com.vandatgsts.roombuilder.core.database.entity.DecorItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.PlacedItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.RoomEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.ThemeEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.UserAssetEntity",
+        "kotlinx.coroutines.flow.Flow"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [
+        "RoomDao"
+      ],
+      "main_symbols": [
+        "RoomDao.deletePlacedItemsByRoomId",
+        "RoomDao.deleteUserAsset",
+        "RoomDao.insertThemes",
+        "RoomDao.updateRoom",
+        "RoomDao.observeRooms",
+        "RoomDao.insertPlacedItems",
+        "RoomDao.getPlacedItems",
+        "RoomDao.observeRoomById",
+        "RoomDao.insertRoom",
+        "RoomDao.getDecorItems",
+        "RoomDao.observeDecorItems",
+        "RoomDao.insertUserAsset",
+        "RoomDao.deleteRoom",
+        "RoomDao.observeUserAssets",
+        "RoomDao.observeThemes",
+        "RoomDao.getRoomById",
+        "RoomDao.observePlacedItems",
+        "RoomDao.updateRoomScene",
+        "RoomDao.deletePlacedItemById",
+        "RoomDao.getThemeById",
+        "RoomDao",
+        "RoomDao.getDecorItemById",
+        "RoomDao.insertDecorItems"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "roomdao",
+        "room",
+        "dao",
+        "queries"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepository.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Repository abstraction or implementation managing data operations.",
+      "imports": [
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "kotlinx.coroutines.flow.Flow"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [
+        "SceneRepository"
+      ],
+      "main_symbols": [
+        "SceneRepository.observeAllRooms",
+        "SceneRepository.observeDecorItems",
+        "SceneRepository.getDecorItems",
+        "SceneRepository.getDecorItemById",
+        "SceneRepository.saveDecorItems",
+        "SceneRepository",
+        "SceneRepository.observeScene",
+        "SceneRepository.saveScene",
+        "SceneRepository.getScene",
+        "SceneRepository.deleteRoom"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/export/SceneExporter.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepositoryImpl.kt"
+      ],
+      "keywords": [
+        "scenerepository",
+        "repository",
+        "data source"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepositoryImpl.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Repository abstraction or implementation managing data operations.",
+      "imports": [
+        "com.vandatgsts.roombuilder.core.asset.AssetCatalogLoader",
+        "com.vandatgsts.roombuilder.core.database.entity.DecorItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.PlacedItemEntity",
+        "com.vandatgsts.roombuilder.core.database.entity.RoomEntity",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.LayerType",
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "kotlinx.coroutines.Dispatchers",
+        "kotlinx.coroutines.flow.Flow",
+        "kotlinx.coroutines.flow.combine",
+        "kotlinx.coroutines.flow.flowOn",
+        "kotlinx.coroutines.flow.map",
+        "kotlinx.coroutines.withContext"
+      ],
+      "classes": [
+        "SceneRepositoryImpl"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "SceneRepositoryImpl.saveDecorItems",
+        "SceneRepositoryImpl.DecorItem",
+        "SceneRepositoryImpl",
+        "SceneRepositoryImpl.observeAllRooms",
+        "SceneRepositoryImpl.observeDecorItems",
+        "SceneRepositoryImpl.DecorItemEntity",
+        "SceneRepositoryImpl.getDecorItems",
+        "SceneRepositoryImpl.observeScene",
+        "SceneRepositoryImpl.saveScene",
+        "SceneRepositoryImpl.PlacedItem",
+        "SceneRepositoryImpl.deleteRoom",
+        "SceneRepositoryImpl.getDecorItemById",
+        "SceneRepositoryImpl.getScene",
+        "SceneRepositoryImpl.PlacedItemEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/SceneRepository.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/export/SceneExporter.kt"
+      ],
+      "keywords": [
+        "scenerepositoryimpl",
+        "repository",
+        "data source"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/UserDataManager.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database",
+      "layer": "core/database",
+      "purpose": "Provides implementation for UserDataManager.",
+      "imports": [
+        "android.content.Context",
+        "androidx.core.content.edit"
+      ],
+      "classes": [
+        "UserDataManager"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "UserDataManager.getUnlockedItemIds",
+        "UserDataManager.canClaimDailyReward",
+        "UserDataManager.claimDailyReward",
+        "UserDataManager.spendCoins",
+        "UserDataManager.addCoins",
+        "UserDataManager.isItemUnlocked",
+        "UserDataManager.getCoins",
+        "UserDataManager.unlockItem",
+        "UserDataManager"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "userdatamanager"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/DecorItemEntity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database.entity",
+      "layer": "core/database",
+      "purpose": "Room database entity representing data model for DecorItem.",
+      "imports": [
+        "androidx.room.Entity",
+        "androidx.room.PrimaryKey"
+      ],
+      "classes": [
+        "DecorItemEntity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "DecorItemEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/model/DecorItem.kt"
+      ],
+      "keywords": [
+        "decoritementity",
+        "room",
+        "entity",
+        "database model"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/PlacedItemEntity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database.entity",
+      "layer": "core/database",
+      "purpose": "Room database entity representing data model for PlacedItem.",
+      "imports": [
+        "androidx.room.Entity",
+        "androidx.room.PrimaryKey"
+      ],
+      "classes": [
+        "PlacedItemEntity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "PlacedItemEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/model/PlacedItem.kt"
+      ],
+      "keywords": [
+        "placeditementity",
+        "room",
+        "entity",
+        "database model"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/RoomEntity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database.entity",
+      "layer": "core/database",
+      "purpose": "Room database entity representing data model for Room.",
+      "imports": [
+        "androidx.room.Entity",
+        "androidx.room.PrimaryKey"
+      ],
+      "classes": [
+        "RoomEntity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "RoomEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "roomentity",
+        "room",
+        "entity",
+        "database model"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/ThemeEntity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database.entity",
+      "layer": "core/database",
+      "purpose": "Room database entity representing data model for Theme.",
+      "imports": [
+        "androidx.room.Entity",
+        "androidx.room.PrimaryKey"
+      ],
+      "classes": [
+        "ThemeEntity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "ThemeEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/ui/theme/Theme.kt"
+      ],
+      "keywords": [
+        "themeentity",
+        "room",
+        "entity",
+        "database model"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/UserAssetEntity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.database.entity",
+      "layer": "core/database",
+      "purpose": "Room database entity representing data model for UserAsset.",
+      "imports": [
+        "androidx.room.Entity",
+        "androidx.room.PrimaryKey"
+      ],
+      "classes": [
+        "UserAssetEntity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "UserAssetEntity"
+      ],
+      "related_features": [
+        "database"
+      ],
+      "related_files": [],
+      "keywords": [
+        "userassetentity",
+        "room",
+        "entity",
+        "database model"
+      ],
+      "risks": []
+    }
+  ]
+}

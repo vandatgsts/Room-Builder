@@ -119,6 +119,13 @@ class EditorViewModel(
                 )
                 val command = PlaceItemCommand(placedItem)
                 executeCommand(command)
+                _uiState.update {
+                    it.copy(
+                        selectedItemId = placedItem.id,
+                        placingDecorItemId = null,
+                        interactionMode = InteractionMode.SELECTING_ITEM
+                    )
+                }
             }
             is EditorEvent.StartPlacingItem -> {
                 _uiState.update {
@@ -180,6 +187,37 @@ class EditorViewModel(
                     newY = event.y
                 )
                 executeCommand(command)
+            }
+            is EditorEvent.PreviewMoveItem -> {
+                val currentScene = uiState.value.scene ?: return
+                val placedItem = currentScene.placedItems.find { it.id == event.itemId } ?: return
+                val previewScene = currentScene.copy(
+                    placedItems = currentScene.placedItems.map {
+                        if (it.id == event.itemId) {
+                            it.copy(
+                                x = event.x.coerceIn(0f, RoomWorld.DEFAULT_WIDTH),
+                                y = event.y.coerceIn(0f, RoomWorld.DEFAULT_HEIGHT)
+                            )
+                        } else {
+                            it
+                        }
+                    }
+                )
+                if (placedItem.x != event.x || placedItem.y != event.y) {
+                    _uiState.update { it.copy(scene = previewScene, selectedItemId = event.itemId) }
+                }
+            }
+            is EditorEvent.CommitMoveItem -> {
+                if (event.oldX == event.newX && event.oldY == event.newY) return
+                executeCommand(
+                    MoveItemCommand(
+                        itemId = event.itemId,
+                        oldX = event.oldX,
+                        oldY = event.oldY,
+                        newX = event.newX,
+                        newY = event.newY
+                    )
+                )
             }
             is EditorEvent.MoveItemDelta -> {
                 val placingId = uiState.value.placingDecorItemId

@@ -1,0 +1,48 @@
+{
+  "schema": "android-architecture-shard-v2",
+  "id": "core-renderer",
+  "files": [
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/renderer/RoomScene3DMapper.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.renderer",
+      "layer": "core/renderer",
+      "purpose": "Maps persisted 2D room world coordinates to SceneView 3D transforms.",
+      "imports": [
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "io.github.sceneview.math.Position",
+        "io.github.sceneview.math.Rotation"
+      ],
+      "classes": [],
+      "objects": [
+        "RoomScene3DMapper"
+      ],
+      "interfaces": [],
+      "main_symbols": [
+        "RoomScene3DMapper",
+        "RoomScene3DMapper.roomDepthMeters",
+        "RoomScene3DMapper.position",
+        "RoomScene3DMapper.rotation"
+      ],
+      "related_features": [
+        "renderer",
+        "editor"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/model/RoomScene.kt"
+      ],
+      "keywords": [
+        "sceneview",
+        "3d",
+        "world coordinates",
+        "renderer"
+      ],
+      "risks": [
+        "All placement remains on a shared floor plane; parent-child surface placement is not modeled yet."
+      ]
+    }
+  ]
+}

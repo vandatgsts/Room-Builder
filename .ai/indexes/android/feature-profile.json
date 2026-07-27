@@ -1,0 +1,148 @@
+{
+  "schema": "android-architecture-shard-v2",
+  "id": "feature-profile",
+  "files": [
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.profile",
+      "layer": "feature/profile",
+      "purpose": "Dependency injection module defining bindings for Profile.",
+      "imports": [
+        "org.koin.androidx.viewmodel.dsl.viewModel",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "profile"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileScreen.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileViewModel.kt"
+      ],
+      "keywords": [
+        "profilemodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileScreen.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.profile",
+      "layer": "feature/profile",
+      "purpose": "Compose UI screen implementation for the Profile feature.",
+      "imports": [
+        "androidx.compose.foundation.background",
+        "androidx.compose.foundation.layout.Arrangement",
+        "androidx.compose.foundation.layout.Box",
+        "androidx.compose.foundation.layout.Column",
+        "androidx.compose.foundation.layout.Row",
+        "androidx.compose.foundation.layout.Spacer",
+        "androidx.compose.foundation.layout.fillMaxSize",
+        "androidx.compose.foundation.layout.fillMaxWidth",
+        "androidx.compose.foundation.layout.height",
+        "androidx.compose.foundation.layout.padding",
+        "androidx.compose.foundation.layout.size",
+        "androidx.compose.foundation.layout.width",
+        "androidx.compose.foundation.shape.CircleShape",
+        "androidx.compose.foundation.shape.RoundedCornerShape",
+        "androidx.compose.material3.Card",
+        "androidx.compose.material3.CardDefaults",
+        "androidx.compose.material3.CircularProgressIndicator",
+        "androidx.compose.material3.ExperimentalMaterial3Api",
+        "androidx.compose.material3.LinearProgressIndicator",
+        "androidx.compose.material3.Scaffold",
+        "androidx.compose.material3.Surface",
+        "androidx.compose.material3.Text",
+        "androidx.compose.material3.TopAppBar",
+        "androidx.compose.material3.TopAppBarDefaults",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.runtime.LaunchedEffect",
+        "androidx.compose.runtime.collectAsState",
+        "androidx.compose.runtime.getValue",
+        "androidx.compose.ui.Alignment",
+        "androidx.compose.ui.Modifier",
+        "androidx.compose.ui.draw.clip",
+        "androidx.compose.ui.draw.shadow",
+        "androidx.compose.ui.graphics.Color",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.dp",
+        "androidx.compose.ui.unit.sp",
+        "org.koin.androidx.compose.koinViewModel"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "StatCard",
+        "ProfileScreen",
+        "ProfileRoute"
+      ],
+      "related_features": [
+        "profile"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileViewModel.kt"
+      ],
+      "keywords": [
+        "profilescreen",
+        "compose",
+        "ui",
+        "screen",
+        "layout"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileViewModel.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.profile",
+      "layer": "feature/profile",
+      "purpose": "ViewModel managing UI state and events for the Profile screen.",
+      "imports": [
+        "androidx.lifecycle.ViewModel",
+        "androidx.lifecycle.viewModelScope",
+        "com.vandatgsts.roombuilder.core.database.SceneRepository",
+        "com.vandatgsts.roombuilder.core.database.UserDataManager",
+        "kotlinx.coroutines.flow.MutableStateFlow",
+        "kotlinx.coroutines.flow.StateFlow",
+        "kotlinx.coroutines.flow.asStateFlow",
+        "kotlinx.coroutines.flow.collectLatest",
+        "kotlinx.coroutines.flow.update",
+        "kotlinx.coroutines.launch"
+      ],
+      "classes": [
+        "ProfileUiState",
+        "ProfileViewModel"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "ProfileViewModel.loadProfileData",
+        "ProfileViewModel",
+        "ProfileUiState"
+      ],
+      "related_features": [
+        "profile"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/profile/ProfileScreen.kt"
+      ],
+      "keywords": [
+        "profileviewmodel",
+        "viewmodel",
+        "ui state",
+        "mvvm"
+      ],
+      "risks": []
+    }
+  ]
+}

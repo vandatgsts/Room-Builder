@@ -1,0 +1,209 @@
+{
+  "schema": "android-architecture-shard-v2",
+  "id": "feature-home",
+  "files": [
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.home",
+      "layer": "feature/home",
+      "purpose": "Dependency injection module defining bindings for Home.",
+      "imports": [
+        "org.koin.androidx.viewmodel.dsl.viewModelOf",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "home"
+      ],
+      "related_files": [],
+      "keywords": [
+        "homemodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeScreen.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.home",
+      "layer": "feature/home",
+      "purpose": "Compose UI screen implementation for the Home feature.",
+      "imports": [
+        "android.widget.Toast",
+        "androidx.compose.foundation.background",
+        "androidx.compose.foundation.border",
+        "androidx.compose.foundation.clickable",
+        "androidx.compose.foundation.layout.Arrangement",
+        "androidx.compose.foundation.layout.Box",
+        "androidx.compose.foundation.layout.Column",
+        "androidx.compose.foundation.layout.PaddingValues",
+        "androidx.compose.foundation.layout.Row",
+        "androidx.compose.foundation.layout.Spacer",
+        "androidx.compose.foundation.layout.fillMaxSize",
+        "androidx.compose.foundation.layout.fillMaxWidth",
+        "androidx.compose.foundation.layout.height",
+        "androidx.compose.foundation.layout.offset",
+        "androidx.compose.foundation.layout.padding",
+        "androidx.compose.foundation.layout.size",
+        "androidx.compose.foundation.layout.width",
+        "androidx.compose.foundation.lazy.LazyRow",
+        "androidx.compose.foundation.lazy.items",
+        "androidx.compose.foundation.rememberScrollState",
+        "androidx.compose.foundation.shape.CircleShape",
+        "androidx.compose.foundation.shape.RoundedCornerShape",
+        "androidx.compose.foundation.verticalScroll",
+        "androidx.compose.material3.Button",
+        "androidx.compose.material3.ButtonDefaults",
+        "androidx.compose.material3.Card",
+        "androidx.compose.material3.CardDefaults",
+        "androidx.compose.material3.CircularProgressIndicator",
+        "androidx.compose.material3.ExperimentalMaterial3Api",
+        "androidx.compose.material3.Scaffold",
+        "androidx.compose.material3.Surface",
+        "androidx.compose.material3.Text",
+        "androidx.compose.material3.TopAppBar",
+        "androidx.compose.material3.TopAppBarDefaults",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.runtime.LaunchedEffect",
+        "androidx.compose.runtime.collectAsState",
+        "androidx.compose.runtime.getValue",
+        "androidx.compose.runtime.mutableStateOf",
+        "androidx.compose.runtime.remember",
+        "androidx.compose.runtime.setValue",
+        "androidx.compose.ui.Alignment",
+        "androidx.compose.ui.Modifier",
+        "androidx.compose.ui.draw.blur",
+        "androidx.compose.ui.draw.clip",
+        "androidx.compose.ui.draw.shadow",
+        "androidx.compose.ui.graphics.Brush",
+        "androidx.compose.ui.graphics.Color",
+        "androidx.compose.ui.platform.LocalContext",
+        "androidx.compose.ui.text.font.FontFamily",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.dp",
+        "androidx.compose.ui.unit.sp",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.LayerType",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "org.koin.androidx.compose.koinViewModel"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "RecentUnlockCard",
+        "FeaturedSpacesSection",
+        "HomeScreen",
+        "DailyRewardCard",
+        "StatusBadge",
+        "HeroWorkspaceCard",
+        "HomeRoute",
+        "FeaturedSpaceCard",
+        "RecentUnlocksSection"
+      ],
+      "related_features": [
+        "home"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeState.kt"
+      ],
+      "keywords": [
+        "homescreen",
+        "compose",
+        "ui",
+        "screen",
+        "layout"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeState.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.home",
+      "layer": "feature/home",
+      "purpose": "Provides implementation for HomeState.",
+      "imports": [
+        "com.vandatgsts.roombuilder.core.model.RoomScene"
+      ],
+      "classes": [
+        "HomeUiState",
+        "CreateRoom",
+        "DeleteRoom"
+      ],
+      "objects": [
+        "ClaimDailyReward",
+        "RefreshUserData"
+      ],
+      "interfaces": [
+        "HomeEvent"
+      ],
+      "main_symbols": [
+        "CreateRoom",
+        "HomeUiState",
+        "DeleteRoom",
+        "ClaimDailyReward",
+        "RefreshUserData",
+        "HomeEvent"
+      ],
+      "related_features": [
+        "home"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeScreen.kt"
+      ],
+      "keywords": [
+        "homestate"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeViewModel.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.home",
+      "layer": "feature/home",
+      "purpose": "ViewModel managing UI state and events for the Home screen.",
+      "imports": [
+        "androidx.lifecycle.ViewModel",
+        "androidx.lifecycle.viewModelScope",
+        "com.vandatgsts.roombuilder.core.database.SceneRepository",
+        "com.vandatgsts.roombuilder.core.database.UserDataManager",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "kotlinx.coroutines.flow.MutableStateFlow",
+        "kotlinx.coroutines.flow.StateFlow",
+        "kotlinx.coroutines.flow.asStateFlow",
+        "kotlinx.coroutines.flow.collectLatest",
+        "kotlinx.coroutines.flow.update",
+        "kotlinx.coroutines.launch",
+        "java.util.UUID"
+      ],
+      "classes": [
+        "HomeViewModel"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "HomeViewModel.onEvent",
+        "HomeViewModel"
+      ],
+      "related_features": [
+        "home"
+      ],
+      "related_files": [],
+      "keywords": [
+        "homeviewmodel",
+        "viewmodel",
+        "ui state",
+        "mvvm"
+      ],
+      "risks": []
+    }
+  ]
+}

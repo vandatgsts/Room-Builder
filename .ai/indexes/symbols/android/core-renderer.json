@@ -1,0 +1,63 @@
+{
+  "schema": "android-symbol-shard-v2",
+  "id": "core-renderer",
+  "project_name": "RoomBuilder",
+  "platform": "android_native",
+  "language": "kotlin/java",
+  "symbols": [
+    {
+      "name": "RoomScene3DMapper",
+      "qualified_name": "com.vandatgsts.roombuilder.core.renderer.RoomScene3DMapper",
+      "type": "object",
+      "platform": "android",
+      "language": "kotlin",
+      "file": "app/src/main/java/com/vandatgsts/roombuilder/core/renderer/RoomScene3DMapper.kt",
+      "owner": "",
+      "signature": "object RoomScene3DMapper",
+      "start_line": 9,
+      "end_line": 22,
+      "is_suspend": false,
+      "calls": [
+        "RoomScene3DMapper.roomDepthMeters"
+      ],
+      "called_by": [
+        "RoomScene3D"
+      ],
+      "reads_state": [
+        "RoomScene.width",
+        "RoomScene.height",
+        "PlacedItem.x",
+        "PlacedItem.y",
+        "PlacedItem.rotation",
+        "DecorItem.modelElevationMeters"
+      ],
+      "writes_state": [],
+      "ads_calls": [],
+      "billing_calls": [],
+      "firebase_calls": [],
+      "method_channel_handlers": [],
+      "callbacks": [],
+      "side_effects": [],
+      "lifecycle": "",
+      "related_symbols": [
+        "RoomScene3D",
+        "RoomScene",
+        "PlacedItem",
+        "DecorItem"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt"
+      ],
+      "thread_context": "main when consumed by SceneView",
+      "risks": [
+        "Maps all decor to a shared floor plane; parent surface attachment is future work."
+      ],
+      "tags": [
+        "renderer",
+        "3d",
+        "sceneview",
+        "coordinates"
+      ]
+    }
+  ]
+}

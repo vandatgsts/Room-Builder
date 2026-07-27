@@ -1,0 +1,89 @@
+{
+  "schema": "android-architecture-shard-v2",
+  "id": "ui-theme",
+  "files": [
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/ui/theme/Color.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.ui.theme",
+      "layer": "ui/theme",
+      "purpose": "Provides implementation for Color.",
+      "imports": [
+        "androidx.compose.ui.graphics.Color"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "theme"
+      ],
+      "related_files": [],
+      "keywords": [
+        "color"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/ui/theme/Theme.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.ui.theme",
+      "layer": "ui/theme",
+      "purpose": "Provides implementation for Theme.",
+      "imports": [
+        "android.app.Activity",
+        "android.os.Build",
+        "androidx.compose.foundation.isSystemInDarkTheme",
+        "androidx.compose.material3.MaterialTheme",
+        "androidx.compose.material3.darkColorScheme",
+        "androidx.compose.material3.dynamicDarkColorScheme",
+        "androidx.compose.material3.dynamicLightColorScheme",
+        "androidx.compose.material3.lightColorScheme",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.ui.platform.LocalContext"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "RoomBuilderTheme"
+      ],
+      "related_features": [
+        "theme"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/ThemeEntity.kt"
+      ],
+      "keywords": [
+        "theme"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/ui/theme/Type.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.ui.theme",
+      "layer": "ui/theme",
+      "purpose": "Provides implementation for Type.",
+      "imports": [
+        "androidx.compose.material3.Typography",
+        "androidx.compose.ui.text.TextStyle",
+        "androidx.compose.ui.text.font.FontFamily",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.sp"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "theme"
+      ],
+      "related_files": [],
+      "keywords": [
+        "type"
+      ],
+      "risks": []
+    }
+  ]
+}

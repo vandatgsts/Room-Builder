@@ -206,7 +206,13 @@ fun EditorScreen(
                     // 1. Room Canvas (Chứa sơ đồ phòng, items, Bounding Box...)
                     state.scene?.let { scene ->
                         if (currentDimension3D) {
-                            RoomScene3D(modifier = Modifier.fillMaxSize())
+                            RoomScene3D(
+                                scene = scene,
+                                catalogItems = state.catalogItems,
+                                placingDecorItemId = state.placingDecorItemId,
+                                onEvent = onEvent,
+                                modifier = Modifier.fillMaxSize()
+                            )
                         } else {
                             RoomCanvas(
                                 scene = scene,

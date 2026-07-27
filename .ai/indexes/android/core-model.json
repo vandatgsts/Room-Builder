@@ -1,0 +1,178 @@
+{
+  "schema": "android-architecture-shard-v2",
+  "id": "core-model",
+  "files": [
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/DecorItem.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for DecorItem.",
+      "imports": [],
+      "classes": [
+        "DecorItem"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "DecorItem"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/DecorItemEntity.kt"
+      ],
+      "keywords": [
+        "decoritem"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/ItemCategory.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for ItemCategory.",
+      "imports": [],
+      "classes": [
+        "ItemCategory"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "ItemCategory"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [],
+      "keywords": [
+        "itemcategory"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/LayerType.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for LayerType.",
+      "imports": [],
+      "classes": [
+        "LayerType"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "LayerType"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [],
+      "keywords": [
+        "layertype"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/PlacedItem.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for PlacedItem.",
+      "imports": [],
+      "classes": [
+        "PlacedItem"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "PlacedItem"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/database/entity/PlacedItemEntity.kt"
+      ],
+      "keywords": [
+        "placeditem"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/Rarity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for Rarity.",
+      "imports": [],
+      "classes": [
+        "Rarity"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "Rarity"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [],
+      "keywords": [
+        "rarity"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/RoomScene.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for RoomScene.",
+      "imports": [],
+      "classes": [
+        "RoomScene"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "RoomScene"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [],
+      "keywords": [
+        "roomscene"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/model/RoomWorld.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.model",
+      "layer": "core/model",
+      "purpose": "Provides implementation for RoomWorld.",
+      "imports": [],
+      "classes": [],
+      "objects": [
+        "RoomWorld"
+      ],
+      "interfaces": [],
+      "main_symbols": [
+        "RoomWorld"
+      ],
+      "related_features": [
+        "model"
+      ],
+      "related_files": [],
+      "keywords": [
+        "roomworld"
+      ],
+      "risks": []
+    }
+  ]
+}

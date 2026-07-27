@@ -22,6 +22,8 @@ graph TD
     EditorViewModel --> SceneRepository
     SceneRepository --> AppDatabase
     AppDatabase --> RoomDao
+    EditorScreen --> RoomScene3D
+    RoomScene3D --> RoomScene3DMapper
 ```
 
 ## Key Entry Points
@@ -34,6 +36,7 @@ graph TD
   - `core/asset`: Local and remote decoration asset loaders and URL resolvers.
   - `core/export`: PNG screen export utilities.
   - `core/model`: Pure domain models.
+  - `core/renderer`: Maps persisted room world coordinates to and from SceneView transforms for 3D placement and dragging.
 - **Feature Layers**:
   - `feature/editor`: Room editor screen, Canvas components, and interaction logic.
   - `feature/home`: Home launcher with setups templates.
@@ -70,6 +73,7 @@ graph TD
 | [Rarity.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/core/model/Rarity.kt) | `core/model` | Provides implementation for Rarity. |
 | [RoomScene.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/core/model/RoomScene.kt) | `core/model` | Provides implementation for RoomScene. |
 | [RoomWorld.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/core/model/RoomWorld.kt) | `core/model` | Provides implementation for RoomWorld. |
+| [RoomScene3DMapper.kt](file:///E:/only_jetpack/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/core/renderer/RoomScene3DMapper.kt) | `core/renderer` | Maps 2D room coordinates to SceneView 3D transforms. |
 | [CollectionModule.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionModule.kt) | `feature/collection` | Dependency injection module defining bindings for Collection. |
 | [CollectionScreen.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionScreen.kt) | `feature/collection` | Compose UI screen implementation for the Collection feature. |
 | [CollectionViewModel.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionViewModel.kt) | `feature/collection` | ViewModel managing UI state and events for the Collection screen. |

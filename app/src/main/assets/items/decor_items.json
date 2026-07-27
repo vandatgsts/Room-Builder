@@ -9,7 +9,9 @@
     "defaultWidth": 350.0,
     "defaultHeight": 200.0,
     "anchorX": 0.5,
-    "anchorY": 0.5
+    "anchorY": 0.5,
+    "modelPath": "models/kenney/desk_gaming.glb",
+    "modelSizeMeters": 1.4
   },
   {
     "id": "chair_ergo",
@@ -21,7 +23,9 @@
     "defaultWidth": 180.0,
     "defaultHeight": 250.0,
     "anchorX": 0.5,
-    "anchorY": 0.9
+    "anchorY": 0.9,
+    "modelPath": "models/kenney/chair_ergo.glb",
+    "modelSizeMeters": 0.9
   },
   {
     "id": "monitor_4k",
@@ -33,7 +37,10 @@
     "defaultWidth": 220.0,
     "defaultHeight": 150.0,
     "anchorX": 0.5,
-    "anchorY": 0.9
+    "anchorY": 0.9,
+    "modelPath": "models/kenney/monitor_4k.glb",
+    "modelSizeMeters": 0.65,
+    "modelElevationMeters": 0.76
   },
   {
     "id": "pc_tower",
@@ -57,7 +64,10 @@
     "defaultWidth": 140.0,
     "defaultHeight": 60.0,
     "anchorX": 0.5,
-    "anchorY": 0.5
+    "anchorY": 0.5,
+    "modelPath": "models/kenney/keyboard_mech.glb",
+    "modelSizeMeters": 0.38,
+    "modelElevationMeters": 0.76
   },
   {
     "id": "plant_monstera",
@@ -69,7 +79,9 @@
     "defaultWidth": 150.0,
     "defaultHeight": 180.0,
     "anchorX": 0.5,
-    "anchorY": 0.9
+    "anchorY": 0.9,
+    "modelPath": "models/kenney/plant_monstera.glb",
+    "modelSizeMeters": 0.65
   },
   {
     "id": "orange_cat",
@@ -93,7 +105,10 @@
     "defaultWidth": 80.0,
     "defaultHeight": 120.0,
     "anchorX": 0.5,
-    "anchorY": 0.9
+    "anchorY": 0.9,
+    "modelPath": "models/kenney/lamp_pixel.glb",
+    "modelSizeMeters": 0.35,
+    "modelElevationMeters": 0.76
   },
   {
     "id": "poster_neon",

@@ -14,5 +14,8 @@ data class DecorItemEntity(
     val anchorX: Float,
     val anchorY: Float,
     val layerName: String,
-    val rarityName: String
+    val rarityName: String,
+    val modelPath: String? = null,
+    val modelSizeMeters: Float? = null,
+    val modelElevationMeters: Float = 0f
 )

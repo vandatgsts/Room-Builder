@@ -1,0 +1,80 @@
+{
+  "schema": "android-architecture-shard-v2",
+  "id": "infrastructure-navigation",
+  "files": [
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/MainActivity.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder",
+      "layer": "app",
+      "purpose": "Provides implementation for MainActivity.",
+      "imports": [
+        "android.os.Bundle",
+        "androidx.activity.ComponentActivity",
+        "androidx.activity.compose.setContent",
+        "androidx.activity.enableEdgeToEdge",
+        "androidx.compose.foundation.background",
+        "androidx.compose.foundation.layout.Box",
+        "androidx.compose.foundation.layout.Column",
+        "androidx.compose.foundation.layout.Spacer",
+        "androidx.compose.foundation.layout.fillMaxSize",
+        "androidx.compose.foundation.layout.height",
+        "androidx.compose.foundation.layout.padding",
+        "androidx.compose.foundation.clickable",
+        "androidx.compose.material3.Button",
+        "androidx.compose.material3.ButtonDefaults",
+        "androidx.compose.foundation.interaction.MutableInteractionSource",
+        "androidx.compose.foundation.layout.Arrangement",
+        "androidx.compose.foundation.layout.Row",
+        "androidx.compose.foundation.layout.fillMaxWidth",
+        "androidx.compose.foundation.layout.size",
+        "androidx.compose.foundation.shape.RoundedCornerShape",
+        "androidx.compose.material3.Scaffold",
+        "androidx.compose.material3.Icon",
+        "androidx.compose.material3.Text",
+        "androidx.compose.runtime.Composable",
+        "androidx.compose.runtime.getValue",
+        "androidx.compose.runtime.remember",
+        "androidx.compose.ui.Alignment",
+        "androidx.compose.ui.Modifier",
+        "androidx.compose.ui.draw.shadow",
+        "androidx.compose.ui.graphics.Color",
+        "androidx.compose.ui.res.painterResource",
+        "androidx.compose.ui.text.font.FontWeight",
+        "androidx.compose.ui.unit.dp",
+        "androidx.compose.ui.unit.sp",
+        "androidx.navigation.NavType",
+        "androidx.navigation.compose.NavHost",
+        "androidx.navigation.compose.composable",
+        "androidx.navigation.compose.currentBackStackEntryAsState",
+        "androidx.navigation.compose.rememberNavController",
+        "androidx.navigation.navArgument",
+        "com.vandatgsts.roombuilder.feature.collection.CollectionRoute",
+        "com.vandatgsts.roombuilder.feature.editor.EditorRoute",
+        "com.vandatgsts.roombuilder.feature.profile.ProfileRoute",
+        "com.vandatgsts.roombuilder.feature.store.StoreRoute",
+        "com.vandatgsts.roombuilder.ui.theme.RoomBuilderTheme",
+        "org.koin.androidx.compose.koinViewModel"
+      ],
+      "classes": [
+        "MainActivity",
+        "NavigationItem"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "NavigationItem.AppNavigation",
+        "NavigationItem.RoomBuilderApp",
+        "MainActivity",
+        "MainActivity.onCreate",
+        "NavigationItem"
+      ],
+      "related_features": [],
+      "related_files": [],
+      "keywords": [
+        "mainactivity"
+      ],
+      "risks": []
+    }
+  ]
+}

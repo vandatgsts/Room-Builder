@@ -1,0 +1,42 @@
+{
+  "schema": "android-architecture-shard-v2",
+  "id": "app",
+  "files": [
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/RoomBuilderApplication.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder",
+      "layer": "app",
+      "purpose": "Provides implementation for RoomBuilderApplication.",
+      "imports": [
+        "android.app.Application",
+        "com.vandatgsts.roombuilder.core.asset.assetModule",
+        "com.vandatgsts.roombuilder.core.database.databaseModule",
+        "com.vandatgsts.roombuilder.core.export.exportModule",
+        "com.vandatgsts.roombuilder.feature.collection.collectionModule",
+        "com.vandatgsts.roombuilder.feature.editor.editorModule",
+        "com.vandatgsts.roombuilder.feature.home.homeModule",
+        "com.vandatgsts.roombuilder.feature.profile.profileModule",
+        "com.vandatgsts.roombuilder.feature.store.storeModule",
+        "org.koin.android.ext.koin.androidContext",
+        "org.koin.android.ext.koin.androidLogger",
+        "org.koin.core.context.startKoin"
+      ],
+      "classes": [
+        "RoomBuilderApplication"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "RoomBuilderApplication",
+        "RoomBuilderApplication.onCreate"
+      ],
+      "related_features": [],
+      "related_files": [],
+      "keywords": [
+        "roombuilderapplication"
+      ],
+      "risks": []
+    }
+  ]
+}

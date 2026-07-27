@@ -1,0 +1,71 @@
+{
+  "schema": "android-symbol-shard-v2",
+  "id": "core-export",
+  "project_name": "RoomBuilder",
+  "platform": "android_native",
+  "language": "kotlin/java",
+  "symbols": [
+    {
+      "name": "SceneExporter",
+      "qualified_name": "com.vandatgsts.roombuilder.core.export.SceneExporter",
+      "type": "class",
+      "platform": "android",
+      "language": "kotlin",
+      "file": "app/src/main/java/com/vandatgsts/roombuilder/core/export/SceneExporter.kt",
+      "owner": "",
+      "signature": "class SceneExporter(private val context: Context) {",
+      "start_line": 19,
+      "end_line": 24,
+      "is_suspend": false,
+      "calls": [],
+      "called_by": [],
+      "reads_state": [],
+      "writes_state": [],
+      "ads_calls": [],
+      "billing_calls": [],
+      "firebase_calls": [],
+      "method_channel_handlers": [],
+      "callbacks": [],
+      "side_effects": [],
+      "lifecycle": "",
+      "related_symbols": [],
+      "related_files": [],
+      "thread_context": "",
+      "risks": [],
+      "tags": [
+        "class"
+      ]
+    },
+    {
+      "name": "exportToPng",
+      "qualified_name": "SceneExporter.exportToPng",
+      "type": "method",
+      "platform": "android",
+      "language": "kotlin",
+      "file": "app/src/main/java/com/vandatgsts/roombuilder/core/export/SceneExporter.kt",
+      "owner": "SceneExporter",
+      "signature": "fun exportToPng(scene: RoomScene, catalogItems: List<DecorItem>): File? {",
+      "start_line": 21,
+      "end_line": 133,
+      "is_suspend": false,
+      "calls": [],
+      "called_by": [],
+      "reads_state": [],
+      "writes_state": [],
+      "ads_calls": [],
+      "billing_calls": [],
+      "firebase_calls": [],
+      "method_channel_handlers": [],
+      "callbacks": [],
+      "side_effects": [],
+      "lifecycle": "",
+      "related_symbols": [],
+      "related_files": [],
+      "thread_context": "",
+      "risks": [],
+      "tags": [
+        "method"
+      ]
+    }
+  ]
+}

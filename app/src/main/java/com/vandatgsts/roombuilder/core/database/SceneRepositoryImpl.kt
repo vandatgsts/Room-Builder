@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
 
 class SceneRepositoryImpl(
@@ -90,25 +91,23 @@ class SceneRepositoryImpl(
     }
 
     override fun observeDecorItems(): Flow<List<DecorItem>> {
-        return roomDao.observeDecorItems().map { entities ->
-            if (entities.isEmpty()) {
-                val defaultItems = assetLoader.loadDefaultDecorItems()
-                saveDecorItems(defaultItems)
-                defaultItems
-            } else {
-                entities.map { it.toDomain() }
+        val defaultItems = assetLoader.loadDefaultDecorItems()
+        return roomDao.observeDecorItems()
+            .onStart {
+                if (roomDao.getDecorItems().isEmpty()) {
+                    saveDecorItems(defaultItems)
+                }
             }
-        }.flowOn(Dispatchers.IO)
+            .map { entities -> mergeCatalogWithDefaultMetadata(entities.map { it.toDomain() }) }
+            .flowOn(Dispatchers.IO)
     }
 
     override suspend fun getDecorItems(): List<DecorItem> = withContext(Dispatchers.IO) {
         val entities = roomDao.getDecorItems()
         if (entities.isEmpty()) {
-            val defaultItems = assetLoader.loadDefaultDecorItems()
-            saveDecorItems(defaultItems)
-            defaultItems
+            assetLoader.loadDefaultDecorItems().also { saveDecorItems(it) }
         } else {
-            entities.map { it.toDomain() }
+            mergeCatalogWithDefaultMetadata(entities.map { it.toDomain() })
         }
     }
 
@@ -175,7 +174,10 @@ class SceneRepositoryImpl(
             defaultWidth = defaultWidth,
             defaultHeight = defaultHeight,
             anchorX = anchorX,
-            anchorY = anchorY
+            anchorY = anchorY,
+            modelPath = modelPath,
+            modelSizeMeters = modelSizeMeters,
+            modelElevationMeters = modelElevationMeters
         )
     }
 
@@ -190,7 +192,32 @@ class SceneRepositoryImpl(
             anchorX = anchorX,
             anchorY = anchorY,
             layerName = layer.name,
-            rarityName = rarity.name
+            rarityName = rarity.name,
+            modelPath = modelPath,
+            modelSizeMeters = modelSizeMeters,
+            modelElevationMeters = modelElevationMeters
         )
+    }
+
+    private fun mergeCatalogWithDefaultMetadata(existingItems: List<DecorItem>): List<DecorItem> {
+        val defaultItems = assetLoader.loadDefaultDecorItems()
+        if (existingItems.isEmpty()) {
+            return defaultItems
+        }
+
+        val defaultsById = defaultItems.associateBy { it.id }
+        return existingItems.map { item ->
+            defaultsById[item.id]?.let { defaultItem ->
+                item.copy(
+                    modelPath = item.modelPath ?: defaultItem.modelPath,
+                    modelSizeMeters = item.modelSizeMeters ?: defaultItem.modelSizeMeters,
+                    modelElevationMeters = if (item.modelElevationMeters == 0f) {
+                        defaultItem.modelElevationMeters
+                    } else {
+                        item.modelElevationMeters
+                    }
+                )
+            } ?: item
+        }
     }
 }

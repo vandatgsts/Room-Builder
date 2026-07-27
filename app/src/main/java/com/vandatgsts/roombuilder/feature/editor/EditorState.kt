@@ -30,6 +30,14 @@ sealed interface EditorEvent {
     data object ConfirmPlacingItem : EditorEvent
     data object CancelPlacingItem : EditorEvent
     data class MoveItem(val itemId: String, val x: Float, val y: Float) : EditorEvent
+    data class PreviewMoveItem(val itemId: String, val x: Float, val y: Float) : EditorEvent
+    data class CommitMoveItem(
+        val itemId: String,
+        val oldX: Float,
+        val oldY: Float,
+        val newX: Float,
+        val newY: Float
+    ) : EditorEvent
     data class MoveItemDelta(val itemId: String, val dx: Float, val dy: Float) : EditorEvent
     data class UpdateItemTransform(val itemId: String, val scale: Float, val rotation: Float) : EditorEvent
     data class DeleteItem(val itemId: String) : EditorEvent

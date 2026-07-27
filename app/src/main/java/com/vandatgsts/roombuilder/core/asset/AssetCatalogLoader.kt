@@ -43,6 +43,13 @@ class AssetCatalogLoader(private val context: Context) {
                 val defaultHeight = jsonObject.getDouble("defaultHeight").toFloat()
                 val anchorX = jsonObject.getDouble("anchorX").toFloat()
                 val anchorY = jsonObject.getDouble("anchorY").toFloat()
+                val modelPath = jsonObject.optString("modelPath").takeIf { it.isNotBlank() }
+                val modelSizeMeters = if (jsonObject.has("modelSizeMeters")) {
+                    jsonObject.getDouble("modelSizeMeters").toFloat()
+                } else {
+                    null
+                }
+                val modelElevationMeters = jsonObject.optDouble("modelElevationMeters", 0.0).toFloat()
 
                 items.add(
                     DecorItem(
@@ -53,10 +60,13 @@ class AssetCatalogLoader(private val context: Context) {
                         rarity = rarity,
                         imagePath = imagePath,
                         defaultWidth = defaultWidth,
-                        defaultHeight = defaultHeight,
-                        anchorX = anchorX,
-                        anchorY = anchorY
-                    )
+                    defaultHeight = defaultHeight,
+                    anchorX = anchorX,
+                    anchorY = anchorY,
+                    modelPath = modelPath,
+                    modelSizeMeters = modelSizeMeters,
+                    modelElevationMeters = modelElevationMeters
+                )
                 )
             }
         } catch (e: IOException) {

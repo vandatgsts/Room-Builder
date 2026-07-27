@@ -1,0 +1,72 @@
+{
+  "schema": "android-symbol-shard-v2",
+  "id": "app",
+  "project_name": "RoomBuilder",
+  "platform": "android_native",
+  "language": "kotlin/java",
+  "symbols": [
+    {
+      "name": "RoomBuilderApplication",
+      "qualified_name": "com.vandatgsts.roombuilder.RoomBuilderApplication",
+      "type": "class",
+      "platform": "android",
+      "language": "kotlin",
+      "file": "app/src/main/java/com/vandatgsts/roombuilder/RoomBuilderApplication.kt",
+      "owner": "",
+      "signature": "class RoomBuilderApplication : Application() {",
+      "start_line": 16,
+      "end_line": 21,
+      "is_suspend": false,
+      "calls": [],
+      "called_by": [],
+      "reads_state": [],
+      "writes_state": [],
+      "ads_calls": [],
+      "billing_calls": [],
+      "firebase_calls": [],
+      "method_channel_handlers": [],
+      "callbacks": [],
+      "side_effects": [],
+      "lifecycle": "",
+      "related_symbols": [],
+      "related_files": [],
+      "thread_context": "",
+      "risks": [],
+      "tags": [
+        "class"
+      ]
+    },
+    {
+      "name": "onCreate",
+      "qualified_name": "RoomBuilderApplication.onCreate",
+      "type": "method",
+      "platform": "android",
+      "language": "kotlin",
+      "file": "app/src/main/java/com/vandatgsts/roombuilder/RoomBuilderApplication.kt",
+      "owner": "RoomBuilderApplication",
+      "signature": "override fun onCreate() {",
+      "start_line": 17,
+      "end_line": 34,
+      "is_suspend": false,
+      "calls": [],
+      "called_by": [],
+      "reads_state": [],
+      "writes_state": [],
+      "ads_calls": [],
+      "billing_calls": [],
+      "firebase_calls": [],
+      "method_channel_handlers": [],
+      "callbacks": [],
+      "side_effects": [],
+      "lifecycle": "onCreate",
+      "related_symbols": [],
+      "related_files": [],
+      "thread_context": "main",
+      "risks": [],
+      "tags": [
+        "method",
+        "lifecycle"
+      ]
+    }
+  ]
+}

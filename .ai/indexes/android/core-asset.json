@@ -1,0 +1,102 @@
+{
+  "schema": "android-architecture-shard-v2",
+  "id": "core-asset",
+  "files": [
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetCatalogLoader.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.asset",
+      "layer": "core/asset",
+      "purpose": "Provides implementation for AssetCatalogLoader.",
+      "imports": [
+        "android.content.Context",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.LayerType",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "org.json.JSONArray",
+        "java.io.IOException"
+      ],
+      "classes": [
+        "AssetCatalogLoader"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "AssetCatalogLoader",
+        "AssetCatalogLoader.loadDefaultDecorItems"
+      ],
+      "related_features": [
+        "asset"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetUrlResolver.kt"
+      ],
+      "keywords": [
+        "assetcatalogloader"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.asset",
+      "layer": "core/asset",
+      "purpose": "Dependency injection module defining bindings for Asset.",
+      "imports": [
+        "org.koin.android.ext.koin.androidContext",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "asset"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetUrlResolver.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetCatalogLoader.kt"
+      ],
+      "keywords": [
+        "assetmodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetUrlResolver.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.core.asset",
+      "layer": "core/asset",
+      "purpose": "Provides implementation for AssetUrlResolver.",
+      "imports": [
+        "android.content.Context",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory"
+      ],
+      "classes": [],
+      "objects": [
+        "AssetUrlResolver"
+      ],
+      "interfaces": [],
+      "main_symbols": [
+        "AssetUrlResolver.resolveAssetUrl",
+        "AssetUrlResolver"
+      ],
+      "related_features": [
+        "asset"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/core/asset/AssetCatalogLoader.kt"
+      ],
+      "keywords": [
+        "asseturlresolver"
+      ],
+      "risks": []
+    }
+  ]
+}

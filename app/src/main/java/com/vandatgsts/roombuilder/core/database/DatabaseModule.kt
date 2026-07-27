@@ -1,6 +1,8 @@
 package com.vandatgsts.roombuilder.core.database
 
 import androidx.room.Room
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
@@ -11,7 +13,7 @@ val databaseModule = module {
             AppDatabase::class.java,
             "room_builder_db"
         )
-        .fallbackToDestructiveMigration()
+        .addMigrations(MIGRATION_1_2)
         .build()
     }
 
@@ -25,5 +27,15 @@ val databaseModule = module {
 
     single {
         UserDataManager(androidContext())
+    }
+}
+
+private val MIGRATION_1_2 = object : Migration(1, 2) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE decor_items ADD COLUMN modelPath TEXT")
+        db.execSQL("ALTER TABLE decor_items ADD COLUMN modelSizeMeters REAL")
+        db.execSQL(
+            "ALTER TABLE decor_items ADD COLUMN modelElevationMeters REAL NOT NULL DEFAULT 0"
+        )
     }
 }
