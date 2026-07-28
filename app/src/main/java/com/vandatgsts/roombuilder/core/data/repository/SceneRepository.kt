@@ -12,6 +12,7 @@ interface SceneRepository {
     suspend fun saveScene(scene: RoomScene): Boolean
     suspend fun deleteRoom(roomId: String): Boolean
     fun observeAllRooms(): Flow<List<RoomScene>>
+    suspend fun getThemeBackgroundUri(themeId: String): String?
 
     // --- Decor Items ---
     fun observeDecorItems(): Flow<List<DecorItem>>

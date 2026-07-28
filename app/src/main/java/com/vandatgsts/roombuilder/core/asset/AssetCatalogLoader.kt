@@ -50,6 +50,7 @@ class AssetCatalogLoader(private val context: Context) {
                     null
                 }
                 val modelElevationMeters = jsonObject.optDouble("modelElevationMeters", 0.0).toFloat()
+                val modelRotationOffsetDegrees = jsonObject.optDouble("modelRotationOffsetDegrees", 0.0).toFloat()
 
                 items.add(
                     DecorItem(
@@ -65,7 +66,8 @@ class AssetCatalogLoader(private val context: Context) {
                     anchorY = anchorY,
                     modelPath = modelPath,
                     modelSizeMeters = modelSizeMeters,
-                    modelElevationMeters = modelElevationMeters
+                    modelElevationMeters = modelElevationMeters,
+                    modelRotationOffsetDegrees = modelRotationOffsetDegrees
                 )
                 )
             }

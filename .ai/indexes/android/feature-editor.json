@@ -3,7 +3,38 @@
   "id": "feature-editor",
   "files": [
     {
-      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt",
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/di/EditorModule.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.editor",
+      "layer": "feature/editor",
+      "purpose": "Dependency injection module defining bindings for Editor.",
+      "imports": [
+        "org.koin.androidx.viewmodel.dsl.viewModel",
+        "org.koin.dsl.module"
+      ],
+      "classes": [],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [],
+      "related_features": [
+        "editor"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/EditorScreen.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/state/EditorState.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/domain/EditorCommand.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/viewmodel/EditorViewModel.kt"
+      ],
+      "keywords": [
+        "editormodule",
+        "koin",
+        "di",
+        "dependency injection"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/domain/EditorCommand.kt",
       "language": "kotlin",
       "package": "com.vandatgsts.roombuilder.feature.editor",
       "layer": "feature/editor",
@@ -43,10 +74,10 @@
         "editor"
       ],
       "related_files": [
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt"
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/di/EditorModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/state/EditorState.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/EditorScreen.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/viewmodel/EditorViewModel.kt"
       ],
       "keywords": [
         "editorcommand"
@@ -54,38 +85,109 @@
       "risks": []
     },
     {
-      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt",
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/state/EditorState.kt",
       "language": "kotlin",
       "package": "com.vandatgsts.roombuilder.feature.editor",
       "layer": "feature/editor",
-      "purpose": "Dependency injection module defining bindings for Editor.",
+      "purpose": "Provides implementation for EditorState.",
       "imports": [
-        "org.koin.androidx.viewmodel.dsl.viewModel",
-        "org.koin.dsl.module"
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.RoomScene"
       ],
-      "classes": [],
-      "objects": [],
-      "interfaces": [],
-      "main_symbols": [],
+      "classes": [
+        "EditorTool",
+        "EditorUiState",
+        "SelectItem",
+        "PlaceItem",
+        "StartPlacingItem",
+        "MoveItem",
+        "MoveItemDelta",
+        "UpdateItemTransform",
+        "DeleteItem",
+        "DuplicateItem",
+        "ChangeTool",
+        "TogglePreviewMode",
+        "ShowToast",
+        "ShowExportSuccess"
+      ],
+      "objects": [
+        "ConfirmPlacingItem",
+        "CancelPlacingItem",
+        "SaveClicked",
+        "ExportClicked",
+        "UndoClicked",
+        "RedoClicked",
+        "NavigateBack"
+      ],
+      "interfaces": [
+        "EditorEvent",
+        "EditorEffect"
+      ],
+      "main_symbols": [
+        "StartPlacingItem",
+        "EditorEffect",
+        "PlaceItem",
+        "MoveItem",
+        "UpdateItemTransform",
+        "ExportClicked",
+        "ChangeTool",
+        "CancelPlacingItem",
+        "ShowExportSuccess",
+        "SaveClicked",
+        "RedoClicked",
+        "UndoClicked",
+        "EditorTool",
+        "TogglePreviewMode",
+        "MoveItemDelta",
+        "DuplicateItem",
+        "NavigateBack",
+        "DeleteItem",
+        "ShowToast",
+        "EditorEvent",
+        "EditorUiState",
+        "SelectItem",
+        "ConfirmPlacingItem"
+      ],
       "related_features": [
         "editor"
       ],
       "related_files": [
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt"
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/di/EditorModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/domain/EditorCommand.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/viewmodel/EditorViewModel.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/EditorScreen.kt"
       ],
       "keywords": [
-        "editormodule",
-        "koin",
-        "di",
-        "dependency injection"
+        "editorstate"
       ],
       "risks": []
     },
     {
-      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt",
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/state/InteractionMode.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.editor",
+      "layer": "feature/editor",
+      "purpose": "Provides implementation for InteractionMode.",
+      "imports": [],
+      "classes": [
+        "InteractionMode"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "InteractionMode"
+      ],
+      "related_features": [
+        "editor"
+      ],
+      "related_files": [],
+      "keywords": [
+        "interactionmode"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/EditorScreen.kt",
       "language": "kotlin",
       "package": "com.vandatgsts.roombuilder.feature.editor",
       "layer": "feature/editor",
@@ -174,11 +276,11 @@
         "editor"
       ],
       "related_files": [
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt"
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/di/EditorModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/state/EditorState.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/domain/EditorCommand.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/viewmodel/EditorViewModel.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/RoomScene3D.kt"
       ],
       "keywords": [
         "editorscreen",
@@ -190,171 +292,7 @@
       "risks": []
     },
     {
-      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt",
-      "language": "kotlin",
-      "package": "com.vandatgsts.roombuilder.feature.editor",
-      "layer": "feature/editor",
-      "purpose": "Provides implementation for EditorState.",
-      "imports": [
-        "com.vandatgsts.roombuilder.core.model.DecorItem",
-        "com.vandatgsts.roombuilder.core.model.RoomScene"
-      ],
-      "classes": [
-        "EditorTool",
-        "EditorUiState",
-        "SelectItem",
-        "PlaceItem",
-        "StartPlacingItem",
-        "MoveItem",
-        "MoveItemDelta",
-        "UpdateItemTransform",
-        "DeleteItem",
-        "DuplicateItem",
-        "ChangeTool",
-        "TogglePreviewMode",
-        "ShowToast",
-        "ShowExportSuccess"
-      ],
-      "objects": [
-        "ConfirmPlacingItem",
-        "CancelPlacingItem",
-        "SaveClicked",
-        "ExportClicked",
-        "UndoClicked",
-        "RedoClicked",
-        "NavigateBack"
-      ],
-      "interfaces": [
-        "EditorEvent",
-        "EditorEffect"
-      ],
-      "main_symbols": [
-        "StartPlacingItem",
-        "EditorEffect",
-        "PlaceItem",
-        "MoveItem",
-        "UpdateItemTransform",
-        "ExportClicked",
-        "ChangeTool",
-        "CancelPlacingItem",
-        "ShowExportSuccess",
-        "SaveClicked",
-        "RedoClicked",
-        "UndoClicked",
-        "EditorTool",
-        "TogglePreviewMode",
-        "MoveItemDelta",
-        "DuplicateItem",
-        "NavigateBack",
-        "DeleteItem",
-        "ShowToast",
-        "EditorEvent",
-        "EditorUiState",
-        "SelectItem",
-        "ConfirmPlacingItem"
-      ],
-      "related_features": [
-        "editor"
-      ],
-      "related_files": [
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt"
-      ],
-      "keywords": [
-        "editorstate"
-      ],
-      "risks": []
-    },
-    {
-      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt",
-      "language": "kotlin",
-      "package": "com.vandatgsts.roombuilder.feature.editor",
-      "layer": "feature/editor",
-      "purpose": "ViewModel managing UI state and events for the Editor screen.",
-      "imports": [
-        "androidx.lifecycle.SavedStateHandle",
-        "androidx.lifecycle.ViewModel",
-        "androidx.lifecycle.viewModelScope",
-        "com.vandatgsts.roombuilder.core.database.SceneRepository",
-        "com.vandatgsts.roombuilder.core.export.SceneExporter",
-        "com.vandatgsts.roombuilder.core.model.DecorItem",
-        "com.vandatgsts.roombuilder.core.model.ItemCategory",
-        "com.vandatgsts.roombuilder.core.model.LayerType",
-        "com.vandatgsts.roombuilder.core.model.PlacedItem",
-        "com.vandatgsts.roombuilder.core.model.Rarity",
-        "com.vandatgsts.roombuilder.core.model.RoomScene",
-        "coil.compose.AsyncImage",
-        "com.vandatgsts.roombuilder.core.model.RoomWorld",
-        "kotlinx.coroutines.FlowPreview",
-        "kotlinx.coroutines.flow.MutableSharedFlow",
-        "kotlinx.coroutines.flow.MutableStateFlow",
-        "kotlinx.coroutines.flow.SharedFlow",
-        "kotlinx.coroutines.flow.StateFlow",
-        "kotlinx.coroutines.flow.asSharedFlow",
-        "kotlinx.coroutines.flow.asStateFlow",
-        "kotlinx.coroutines.flow.collectLatest",
-        "kotlinx.coroutines.flow.debounce",
-        "kotlinx.coroutines.flow.update",
-        "kotlinx.coroutines.launch",
-        "java.util.Stack",
-        "java.util.UUID"
-      ],
-      "classes": [
-        "EditorViewModel"
-      ],
-      "objects": [],
-      "interfaces": [],
-      "main_symbols": [
-        "EditorViewModel.executeCommand",
-        "EditorViewModel.onEvent",
-        "EditorViewModel.updateSceneState",
-        "EditorViewModel"
-      ],
-      "related_features": [
-        "editor"
-      ],
-      "related_files": [
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt",
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt"
-      ],
-      "keywords": [
-        "editorviewmodel",
-        "viewmodel",
-        "ui state",
-        "mvvm"
-      ],
-      "risks": []
-    },
-    {
-      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/InteractionMode.kt",
-      "language": "kotlin",
-      "package": "com.vandatgsts.roombuilder.feature.editor",
-      "layer": "feature/editor",
-      "purpose": "Provides implementation for InteractionMode.",
-      "imports": [],
-      "classes": [
-        "InteractionMode"
-      ],
-      "objects": [],
-      "interfaces": [],
-      "main_symbols": [
-        "InteractionMode"
-      ],
-      "related_features": [
-        "editor"
-      ],
-      "related_files": [],
-      "keywords": [
-        "interactionmode"
-      ],
-      "risks": []
-    },
-    {
-      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomCanvas.kt",
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/RoomCanvas.kt",
       "language": "kotlin",
       "package": "com.vandatgsts.roombuilder.feature.editor",
       "layer": "feature/editor",
@@ -422,6 +360,68 @@
       "related_files": [],
       "keywords": [
         "roomcanvas"
+      ],
+      "risks": []
+    },
+    {
+      "path": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/viewmodel/EditorViewModel.kt",
+      "language": "kotlin",
+      "package": "com.vandatgsts.roombuilder.feature.editor",
+      "layer": "feature/editor",
+      "purpose": "ViewModel managing UI state and events for the Editor screen.",
+      "imports": [
+        "androidx.lifecycle.SavedStateHandle",
+        "androidx.lifecycle.ViewModel",
+        "androidx.lifecycle.viewModelScope",
+        "com.vandatgsts.roombuilder.core.database.SceneRepository",
+        "com.vandatgsts.roombuilder.core.export.SceneExporter",
+        "com.vandatgsts.roombuilder.core.model.DecorItem",
+        "com.vandatgsts.roombuilder.core.model.ItemCategory",
+        "com.vandatgsts.roombuilder.core.model.LayerType",
+        "com.vandatgsts.roombuilder.core.model.PlacedItem",
+        "com.vandatgsts.roombuilder.core.model.Rarity",
+        "com.vandatgsts.roombuilder.core.model.RoomScene",
+        "coil.compose.AsyncImage",
+        "com.vandatgsts.roombuilder.core.model.RoomWorld",
+        "kotlinx.coroutines.FlowPreview",
+        "kotlinx.coroutines.flow.MutableSharedFlow",
+        "kotlinx.coroutines.flow.MutableStateFlow",
+        "kotlinx.coroutines.flow.SharedFlow",
+        "kotlinx.coroutines.flow.StateFlow",
+        "kotlinx.coroutines.flow.asSharedFlow",
+        "kotlinx.coroutines.flow.asStateFlow",
+        "kotlinx.coroutines.flow.collectLatest",
+        "kotlinx.coroutines.flow.debounce",
+        "kotlinx.coroutines.flow.update",
+        "kotlinx.coroutines.launch",
+        "java.util.Stack",
+        "java.util.UUID"
+      ],
+      "classes": [
+        "EditorViewModel"
+      ],
+      "objects": [],
+      "interfaces": [],
+      "main_symbols": [
+        "EditorViewModel.executeCommand",
+        "EditorViewModel.onEvent",
+        "EditorViewModel.updateSceneState",
+        "EditorViewModel"
+      ],
+      "related_features": [
+        "editor"
+      ],
+      "related_files": [
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/di/EditorModule.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/state/EditorState.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/domain/EditorCommand.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/EditorScreen.kt"
+      ],
+      "keywords": [
+        "editorviewmodel",
+        "viewmodel",
+        "ui state",
+        "mvvm"
       ],
       "risks": []
     }

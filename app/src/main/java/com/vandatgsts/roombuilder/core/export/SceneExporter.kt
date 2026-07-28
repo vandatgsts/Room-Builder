@@ -19,8 +19,8 @@ import java.io.FileOutputStream
 class SceneExporter(private val context: Context) {
 
     fun exportToPng(scene: RoomScene, catalogItems: List<DecorItem>): File? {
-        val width = RoomWorld.DEFAULT_WIDTH.toInt()
-        val height = RoomWorld.DEFAULT_HEIGHT.toInt()
+        val width = RoomWorld.EXPORT_WIDTH_PIXELS.toInt()
+        val height = RoomWorld.EXPORT_HEIGHT_PIXELS.toInt()
 
         // 1. Tạo Bitmap trống với kích thước hệ tọa độ thế giới (W = 1000, H = 1600)
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)

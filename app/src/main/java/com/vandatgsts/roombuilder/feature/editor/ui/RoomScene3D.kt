@@ -142,7 +142,7 @@ fun RoomScene3D(
             } ?: return@forEach
 
             node.position = RoomScene3DMapper.position(scene, placedItem, decorItem)
-            node.rotation = RoomScene3DMapper.rotation(placedItem)
+            node.rotation = RoomScene3DMapper.rotation(placedItem, decorItem)
             node.scale = (baseModelScales[placedItem.id] ?: node.scale) * placedItem.scale
         }
     }

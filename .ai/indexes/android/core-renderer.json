@@ -31,7 +31,7 @@
         "editor"
       ],
       "related_files": [
-        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt",
+        "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/RoomScene3D.kt",
         "app/src/main/java/com/vandatgsts/roombuilder/core/model/RoomScene.kt"
       ],
       "keywords": [

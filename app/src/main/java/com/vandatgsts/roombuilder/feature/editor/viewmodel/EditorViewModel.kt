@@ -75,9 +75,11 @@ class EditorViewModel(
                     )
                     repository.saveScene(newScene)
                 } else {
+                    val backgroundUri = repository.getThemeBackgroundUri(scene.templateId)
                     _uiState.update {
                         it.copy(
                             scene = scene,
+                            backgroundUri = backgroundUri,
                             isLoading = false,
                             canUndo = undoStack.isNotEmpty(),
                             canRedo = redoStack.isNotEmpty()
@@ -132,15 +134,13 @@ class EditorViewModel(
                 }
             }
             is EditorEvent.StartPlacingItem -> {
-                _uiState.update {
-                    it.copy(
-                        placingDecorItemId = event.decorItemId,
-                        interactionMode = InteractionMode.PLACING_ITEM,
-                        placingX = 500f,
-                        placingY = 800f,
-                        selectedItemId = null
+                onEvent(
+                    EditorEvent.PlaceItem(
+                        decorItemId = event.decorItemId,
+                        x = 0f,
+                        y = 0f
                     )
-                }
+                )
             }
             is EditorEvent.ConfirmPlacingItem -> {
                 val placingId = uiState.value.placingDecorItemId
@@ -199,8 +199,8 @@ class EditorViewModel(
                     placedItems = currentScene.placedItems.map {
                         if (it.id == event.itemId) {
                             it.copy(
-                                x = event.x.coerceIn(0f, RoomWorld.DEFAULT_WIDTH),
-                                y = event.y.coerceIn(0f, RoomWorld.DEFAULT_HEIGHT)
+                                x = event.x.coerceIn(RoomWorld.MIN_X_METERS, RoomWorld.MAX_X_METERS),
+                                y = event.y.coerceIn(RoomWorld.MIN_Z_METERS, RoomWorld.MAX_Z_METERS)
                             )
                         } else {
                             it
@@ -229,16 +229,16 @@ class EditorViewModel(
                     // Di chuyển item đang đặt tạm thời
                     _uiState.update {
                         it.copy(
-                            placingX = (it.placingX + event.dx).coerceIn(0f, RoomWorld.DEFAULT_WIDTH),
-                            placingY = (it.placingY + event.dy).coerceIn(0f, RoomWorld.DEFAULT_HEIGHT)
+                            placingX = (it.placingX + event.dx).coerceIn(RoomWorld.MIN_X_METERS, RoomWorld.MAX_X_METERS),
+                            placingY = (it.placingY + event.dy).coerceIn(RoomWorld.MIN_Z_METERS, RoomWorld.MAX_Z_METERS)
                         )
                     }
                 } else {
                     // Di chuyển item đã đặt
                     val currentScene = uiState.value.scene ?: return
                     val placedItem = currentScene.placedItems.find { it.id == event.itemId } ?: return
-                    val newX = (placedItem.x + event.dx).coerceIn(0f, RoomWorld.DEFAULT_WIDTH)
-                    val newY = (placedItem.y + event.dy).coerceIn(0f, RoomWorld.DEFAULT_HEIGHT)
+                    val newX = (placedItem.x + event.dx).coerceIn(RoomWorld.MIN_X_METERS, RoomWorld.MAX_X_METERS)
+                    val newY = (placedItem.y + event.dy).coerceIn(RoomWorld.MIN_Z_METERS, RoomWorld.MAX_Z_METERS)
                     
                     val command = MoveItemCommand(
                         itemId = event.itemId,
@@ -287,8 +287,8 @@ class EditorViewModel(
                 val duplicated = PlacedItem(
                     id = UUID.randomUUID().toString(),
                     itemId = placedItem.itemId,
-                    x = (placedItem.x + 50f).coerceIn(0f, RoomWorld.DEFAULT_WIDTH),
-                    y = (placedItem.y + 50f).coerceIn(0f, RoomWorld.DEFAULT_HEIGHT),
+                    x = (placedItem.x + 0.3f).coerceIn(RoomWorld.MIN_X_METERS, RoomWorld.MAX_X_METERS),
+                    y = (placedItem.y + 0.3f).coerceIn(RoomWorld.MIN_Z_METERS, RoomWorld.MAX_Z_METERS),
                     scale = placedItem.scale,
                     rotation = placedItem.rotation,
                     layer = placedItem.layer,

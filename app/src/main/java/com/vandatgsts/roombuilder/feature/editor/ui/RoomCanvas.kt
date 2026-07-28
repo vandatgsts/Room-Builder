@@ -29,7 +29,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,6 +58,7 @@ import com.vandatgsts.roombuilder.core.model.RoomWorld
 @Composable
 fun RoomCanvas(
     scene: RoomScene,
+    backgroundUri: String?,
     catalogItems: List<DecorItem>,
     selectedItemId: String?,
     interactionMode: InteractionMode,
@@ -73,8 +78,8 @@ fun RoomCanvas(
         val screenW = constraints.maxWidth.toFloat()
         val screenH = constraints.maxHeight.toFloat()
 
-        val worldW = RoomWorld.DEFAULT_WIDTH
-        val worldH = RoomWorld.DEFAULT_HEIGHT
+        val worldW = scene.width
+        val worldH = scene.height
 
         // Aspect fit scale factor
         val scaleX = screenW / worldW
@@ -111,13 +116,24 @@ fun RoomCanvas(
                     }
                 }
         ) {
-            // 1. Draw Grid Overlay for editor
+            backgroundUri?.let { uri ->
+                SubcomposeAsyncImage(
+                    model = uri,
+                    contentDescription = "Background for ${scene.name}",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                    loading = { },
+                    error = { }
+                )
+            }
+
+            // 1. Draw a light overlay above the theme background for editor contrast.
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
                         Brush.linearGradient(
-                            colors = listOf(Color(0x04C4C0FF), Color(0x023CD7FF))
+                            colors = listOf(Color(0x14424973), Color(0x0A15171D))
                         )
                     )
             )
@@ -131,19 +147,26 @@ fun RoomCanvas(
             sortedItems.forEach { placedItem ->
                 val catalogItem = catalogItems.find { it.id == placedItem.itemId }
                 if (catalogItem != null) {
-                    val itemWidthPx = catalogItem.defaultWidth * placedItem.scale * scaleFactor
-                    val itemHeightPx = catalogItem.defaultHeight * placedItem.scale * scaleFactor
+                    val itemWorldWidth = catalogItem.defaultWidth / RoomWorld.LEGACY_WIDTH_UNITS * worldW * placedItem.scale
+                    val itemWorldHeight = catalogItem.defaultHeight / RoomWorld.LEGACY_HEIGHT_UNITS * worldH * placedItem.scale
+                    val itemWidthPx = itemWorldWidth * scaleFactor
+                    val itemHeightPx = itemWorldHeight * scaleFactor
 
                     // Tính toán tọa độ vẽ dựa trên điểm neo (Anchor) của vật phẩm
-                    val renderX = placedItem.x - (catalogItem.anchorX * catalogItem.defaultWidth * placedItem.scale)
-                    val renderY = placedItem.y - (catalogItem.anchorY * catalogItem.defaultHeight * placedItem.scale)
+                    val renderX = placedItem.x + worldW / 2f - (catalogItem.anchorX * itemWorldWidth)
+                    val renderY = placedItem.y + worldH / 2f - (catalogItem.anchorY * itemWorldHeight)
 
                     val renderXDp = with(density) { (renderX * scaleFactor).toDp() }
                     val renderYDp = with(density) { (renderY * scaleFactor).toDp() }
                     val itemWidthDp = with(density) { itemWidthPx.toDp() }
                     val itemHeightDp = with(density) { itemHeightPx.toDp() }
 
-                    val isSelected = placedItem.id == selectedItemId && !isPreviewMode
+                val isSelected = placedItem.id == selectedItemId && !isPreviewMode
+                val currentPlacedItem by rememberUpdatedState(placedItem)
+                var dragStartX by remember(placedItem.id) { mutableStateOf(placedItem.x) }
+                var dragStartY by remember(placedItem.id) { mutableStateOf(placedItem.y) }
+                var dragX by remember(placedItem.id) { mutableStateOf(placedItem.x) }
+                var dragY by remember(placedItem.id) { mutableStateOf(placedItem.y) }
 
                     Column(
                         modifier = Modifier
@@ -168,22 +191,31 @@ fun RoomCanvas(
                                         )
                                     } else Modifier
                                 )
-                                .pointerInput(placedItem.id) {
+                                .pointerInput(placedItem.id, activeTool) {
                                     detectDragGestures(
                                         onDragStart = {
-                                            onEvent(EditorEvent.SelectItem(placedItem.id))
+                                            dragStartX = currentPlacedItem.x
+                                            dragStartY = currentPlacedItem.y
+                                            dragX = currentPlacedItem.x
+                                            dragY = currentPlacedItem.y
+                                            onEvent(EditorEvent.SelectItem(currentPlacedItem.id))
                                         },
                                         onDrag = { change, dragAmount ->
                                             change.consume()
                                             if (activeTool == EditorTool.MOVE || activeTool == EditorTool.SELECT) {
                                                 val deltaWorldX = dragAmount.x / scaleFactor
                                                 val deltaWorldY = dragAmount.y / scaleFactor
-                                                
-                                                val newX = (placedItem.x + deltaWorldX).coerceIn(0f, worldW)
-                                                val newY = (placedItem.y + deltaWorldY).coerceIn(0f, worldH)
-                                                
-                                                onEvent(EditorEvent.MoveItem(placedItem.id, newX, newY))
+
+                                                dragX = (dragX + deltaWorldX).coerceIn(-worldW / 2f, worldW / 2f)
+                                                dragY = (dragY + deltaWorldY).coerceIn(-worldH / 2f, worldH / 2f)
+                                                onEvent(EditorEvent.PreviewMoveItem(currentPlacedItem.id, dragX, dragY))
                                             }
+                                        },
+                                        onDragEnd = {
+                                            onEvent(EditorEvent.CommitMoveItem(currentPlacedItem.id, dragStartX, dragStartY, dragX, dragY))
+                                        },
+                                        onDragCancel = {
+                                            onEvent(EditorEvent.PreviewMoveItem(currentPlacedItem.id, dragStartX, dragStartY))
                                         }
                                     )
                                 }

@@ -23,22 +23,22 @@
       "feature": "editor",
       "steps": [
         {
-          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt",
+          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/EditorScreen.kt",
           "symbol": "EditorScreen",
           "action": "Displays the canvas, asset drawer, and side toolbars"
         },
         {
-          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomCanvas.kt",
+          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/RoomCanvas.kt",
           "symbol": "RoomCanvas",
           "action": "Renders items, bounding box, handles, and placement indicators"
         },
         {
-          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt",
+          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/RoomScene3D.kt",
           "symbol": "RoomScene3D",
           "action": "Maps RoomScene coordinates to SceneView GLB nodes, places selected assets by raycast, and commits drag positions through EditorEvent"
         },
         {
-          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt",
+          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/viewmodel/EditorViewModel.kt",
           "symbol": "EditorViewModel.onEvent",
           "action": "Handles movement, scaling, rotation, copying, and deletion events"
         }
@@ -93,7 +93,7 @@
           "action": "Converts RoomScene x/y world coordinates into SceneView X/Z positions"
         },
         {
-          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomScene3D.kt",
+          "file": "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/RoomScene3D.kt",
           "symbol": "RoomScene3D",
           "action": "Loads GLB assets and applies transform updates to SceneView nodes"
         }
@@ -117,9 +117,9 @@
     "app/src/main/java/com/vandatgsts/roombuilder/RoomBuilderApplication.kt",
     "app/src/main/java/com/vandatgsts/roombuilder/core/database/AppDatabase.kt",
     "app/src/main/java/com/vandatgsts/roombuilder/core/renderer/RoomScene3DMapper.kt",
-    "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomCanvas.kt",
-    "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt",
-    "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt"
+    "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/RoomCanvas.kt",
+    "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/EditorScreen.kt",
+    "app/src/main/java/com/vandatgsts/roombuilder/feature/editor/viewmodel/EditorViewModel.kt"
   ],
   "risks": [
     "Concurrent database operations must execute on IO thread context.",

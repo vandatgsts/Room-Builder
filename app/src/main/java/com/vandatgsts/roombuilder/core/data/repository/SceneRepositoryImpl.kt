@@ -25,6 +25,11 @@ class SceneRepositoryImpl(
     private val assetLoader: AssetCatalogLoader
 ) : SceneRepository {
 
+    override suspend fun getThemeBackgroundUri(themeId: String): String? = withContext(Dispatchers.IO) {
+        roomDao.getThemeById(themeId)?.backgroundUri
+            ?: DEFAULT_THEME_BACKGROUNDS[themeId]
+    }
+
     override fun observeScene(roomId: String): Flow<RoomScene?> {
         return roomDao.observeRoomById(roomId).combine(roomDao.observePlacedItems(roomId)) { roomEntity, items ->
             if (roomEntity == null) null else {
@@ -179,7 +184,8 @@ class SceneRepositoryImpl(
             anchorY = anchorY,
             modelPath = modelPath,
             modelSizeMeters = modelSizeMeters,
-            modelElevationMeters = modelElevationMeters
+            modelElevationMeters = modelElevationMeters,
+            modelRotationOffsetDegrees = modelRotationOffsetDegrees
         )
     }
 
@@ -197,7 +203,8 @@ class SceneRepositoryImpl(
             rarityName = rarity.name,
             modelPath = modelPath,
             modelSizeMeters = modelSizeMeters,
-            modelElevationMeters = modelElevationMeters
+            modelElevationMeters = modelElevationMeters,
+            modelRotationOffsetDegrees = modelRotationOffsetDegrees
         )
     }
 
@@ -217,9 +224,18 @@ class SceneRepositoryImpl(
                         defaultItem.modelElevationMeters
                     } else {
                         item.modelElevationMeters
+                    },
+                    modelRotationOffsetDegrees = if (item.modelRotationOffsetDegrees == 0f) {
+                        defaultItem.modelRotationOffsetDegrees
+                    } else {
+                        item.modelRotationOffsetDegrees
                     }
                 )
             } ?: item
         }
     }
 }
+
+private val DEFAULT_THEME_BACKGROUNDS = mapOf(
+    "default_template" to "file:///android_asset/home/current_workspace.png"
+)

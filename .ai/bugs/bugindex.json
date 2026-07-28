@@ -27,6 +27,24 @@
       "severity": "high",
       "affected_symbols": ["RoomScene3D"],
       "shard": ".ai/bugs/editor-3d-viewport/BUG-0003.json"
+    },
+    {
+      "id": "BUG-0004",
+      "title": "Editor side toolbar overlaps undo, redo, and export controls",
+      "status": "VERIFIED",
+      "feature": "editor",
+      "severity": "high",
+      "affected_symbols": ["EditorScreen", "ToolbarToolButton", "FloatingActionIconButton"],
+      "shard": ".ai/bugs/editor/BUG-0004.json"
+    },
+    {
+      "id": "BUG-0005",
+      "title": "2D editor lacks a theme background and drag reuses a stale item position",
+      "status": "FIXED",
+      "feature": "editor",
+      "severity": "high",
+      "affected_symbols": ["SceneRepository.getThemeBackgroundUri", "SceneRepositoryImpl.getThemeBackgroundUri", "EditorViewModel.onEvent", "RoomCanvas"],
+      "shard": ".ai/bugs/editor/BUG-0005.json"
     }
   ]
 }

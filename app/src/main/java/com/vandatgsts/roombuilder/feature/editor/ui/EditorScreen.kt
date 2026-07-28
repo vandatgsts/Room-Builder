@@ -220,6 +220,7 @@ fun EditorScreen(
                         } else {
                             RoomCanvas(
                                 scene = scene,
+                                backgroundUri = state.backgroundUri,
                                 catalogItems = state.catalogItems,
                                 selectedItemId = state.selectedItemId,
                                 interactionMode = state.interactionMode,
@@ -321,11 +322,12 @@ fun EditorScreen(
                             )
                         }
 
-                        // 3. Floating Tools Top-Left (Undo, Redo, Export)
+                        // 3. Floating action tools live on the opposite side of the vertical toolbar.
+                        // Keeping their touch bounds separate avoids overlap on tall and compact canvases.
                         Row(
                             modifier = Modifier
-                                .align(Alignment.TopStart)
-                                .padding(start = 16.dp, top = 16.dp),
+                                .align(Alignment.TopEnd)
+                                .padding(end = 16.dp, top = 16.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             FloatingActionIconButton(

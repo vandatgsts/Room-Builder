@@ -77,13 +77,13 @@ graph TD
 | [CollectionModule.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionModule.kt) | `feature/collection` | Dependency injection module defining bindings for Collection. |
 | [CollectionScreen.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionScreen.kt) | `feature/collection` | Compose UI screen implementation for the Collection feature. |
 | [CollectionViewModel.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/collection/CollectionViewModel.kt) | `feature/collection` | ViewModel managing UI state and events for the Collection screen. |
-| [EditorCommand.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorCommand.kt) | `feature/editor` | Provides implementation for EditorCommand. |
-| [EditorModule.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorModule.kt) | `feature/editor` | Dependency injection module defining bindings for Editor. |
-| [EditorScreen.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorScreen.kt) | `feature/editor` | Compose UI screen implementation for the Editor feature. |
-| [EditorState.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorState.kt) | `feature/editor` | Provides implementation for EditorState. |
-| [EditorViewModel.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/EditorViewModel.kt) | `feature/editor` | ViewModel managing UI state and events for the Editor screen. |
-| [InteractionMode.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/InteractionMode.kt) | `feature/editor` | Provides implementation for InteractionMode. |
-| [RoomCanvas.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/RoomCanvas.kt) | `feature/editor` | Provides implementation for RoomCanvas. |
+| [EditorCommand.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/domain/EditorCommand.kt) | `feature/editor` | Provides implementation for EditorCommand. |
+| [EditorModule.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/di/EditorModule.kt) | `feature/editor` | Dependency injection module defining bindings for Editor. |
+| [EditorScreen.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/EditorScreen.kt) | `feature/editor` | Compose UI screen implementation for the Editor feature. |
+| [EditorState.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/state/EditorState.kt) | `feature/editor` | Provides implementation for EditorState. |
+| [EditorViewModel.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/viewmodel/EditorViewModel.kt) | `feature/editor` | ViewModel managing UI state and events for the Editor screen. |
+| [InteractionMode.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/state/InteractionMode.kt) | `feature/editor` | Provides implementation for InteractionMode. |
+| [RoomCanvas.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/editor/ui/RoomCanvas.kt) | `feature/editor` | Provides implementation for RoomCanvas. |
 | [HomeModule.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeModule.kt) | `feature/home` | Dependency injection module defining bindings for Home. |
 | [HomeScreen.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeScreen.kt) | `feature/home` | Compose UI screen implementation for the Home feature. |
 | [HomeState.kt](file:///E:/flutter/RoomBuilder/app/src/main/java/com/vandatgsts/roombuilder/feature/home/HomeState.kt) | `feature/home` | Provides implementation for HomeState. |

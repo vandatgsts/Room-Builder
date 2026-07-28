@@ -18,7 +18,7 @@ val databaseModule = module {
             AppDatabase::class.java,
             "room_builder_db"
         )
-        .addMigrations(MIGRATION_1_2)
+        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
         .build()
     }
 
@@ -41,6 +41,22 @@ private val MIGRATION_1_2 = object : Migration(1, 2) {
         db.execSQL("ALTER TABLE decor_items ADD COLUMN modelSizeMeters REAL")
         db.execSQL(
             "ALTER TABLE decor_items ADD COLUMN modelElevationMeters REAL NOT NULL DEFAULT 0"
+        )
+    }
+}
+
+private val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "ALTER TABLE decor_items ADD COLUMN modelRotationOffsetDegrees REAL NOT NULL DEFAULT 0"
+        )
+    }
+}
+
+private val MIGRATION_3_4 = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "UPDATE placed_items SET x = ((x / 1000.0) - 0.5) * 6.0, y = ((y / 1600.0) - 0.5) * 9.6"
         )
     }
 }

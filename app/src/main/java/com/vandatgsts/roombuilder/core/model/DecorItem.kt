@@ -13,5 +13,6 @@ data class DecorItem(
     val anchorY: Float,
     val modelPath: String? = null,
     val modelSizeMeters: Float? = null,
-    val modelElevationMeters: Float = 0f
+    val modelElevationMeters: Float = 0f,
+    val modelRotationOffsetDegrees: Float = 0f
 )

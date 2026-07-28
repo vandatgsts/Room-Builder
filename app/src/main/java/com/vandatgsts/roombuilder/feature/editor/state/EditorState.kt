@@ -13,13 +13,14 @@ enum class EditorTool {
 
 data class EditorUiState(
     val scene: RoomScene? = null,
+    val backgroundUri: String? = null,
     val catalogItems: List<DecorItem> = emptyList(),
     val selectedItemId: String? = null,
     val activeTool: EditorTool = EditorTool.SELECT,
     val interactionMode: InteractionMode = InteractionMode.IDLE,
     val placingDecorItemId: String? = null, // ID của vật phẩm đang trong quá trình đặt (placing)
-    val placingX: Float = 500f,
-    val placingY: Float = 800f,
+    val placingX: Float = 0f,
+    val placingY: Float = 0f,
     val isLoading: Boolean = false,
     val error: String? = null,
     val canUndo: Boolean = false,

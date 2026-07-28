@@ -16,7 +16,7 @@ import com.vandatgsts.roombuilder.core.data.local.entity.UserAssetEntity
         ThemeEntity::class,
         UserAssetEntity::class
     ],
-    version = 2,
+    version = 4,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
